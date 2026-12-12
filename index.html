@@ -5,450 +5,1325 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#4338ca">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.svg">
-<title>English Kids Primary (Lớp 1 - Lớp 5) | Global Success</title>
+<title>English Kids Primary v4 (Lớp 1 - Lớp 5) | Chuẩn Global Success & Từ Điển Đầy Đủ</title>
 <style>
   :root {
-    --primary: #4f46e5;
-    --primary-dark: #3730a3;
-    --secondary: #f59e0b;
-    --success: #10b981;
-    --danger: #ef4444;
-    --bg: #f0f4ff;
+    --primary: #4338ca;
+    --primary-2: #6d28d9;
+    --accent: #f59e0b;
+    --success: #059669;
+    --danger: #dc2626;
+    --bg: #eef2ff;
     --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 70px;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 52px;
   }
   header {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    color: white; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(67, 56, 202, 0.25);
   }
-  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .badge-pro { background: #fbbf24; color: #78350f; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; font-weight: 800; }
-  .badge-trial { background: rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; cursor: pointer; }
-  .header-actions { display: flex; gap: 6px; align-items: center; }
-  .btn-hdr {
-    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
-    color: white; padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  .hdr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .pill-status { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+  .pill-trial { background: rgba(255,255,255,0.2); color: #fff; }
+  .pill-pro { background: #fbbf24; color: #78350f; }
+  .hdr-btns { display: flex; gap: 6px; align-items: center; }
+  .hdr-btn {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; padding: 6px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
   }
-  .btn-hdr.gold { background: #f59e0b; border-color: #fbbf24; color: #fff; }
-  .grade-bar { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
+  .hdr-btn.gold { background: #f59e0b; border-color: #fde68a; color: #fff; }
+  .grade-tabs { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
   .grade-tab {
-    flex: 1; min-width: 64px; background: rgba(255,255,255,0.15); border: none; color: white;
-    padding: 7px 10px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    flex: 1; min-width: 72px; background: rgba(255,255,255,0.14); border: none; color: #fff;
+    padding: 7px 8px; border-radius: 10px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
   }
-  .grade-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-  .container { max-width: 960px; margin: 0 auto; padding: 16px; }
-  .nav-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-  .nav-pill {
-    background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 6px;
-    text-align: center; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: var(--text);
+  .grade-tab.active { background: #fff; color: var(--primary); }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 14px 16px; }
+  .top-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
   }
-  .nav-pill.active { border-color: var(--primary); background: #eef2ff; color: var(--primary); }
-  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  @media (max-width: 640px) { .top-stats { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box {
+    background: #fff; border-radius: 14px; padding: 10px 12px; border: 1px solid #e2e8f0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .stat-lbl { font-size: 0.7rem; color: var(--muted); font-weight: 800; }
+  .stat-val { font-size: 1rem; font-weight: 900; color: var(--primary); }
+
+  .mode-bar {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 14px;
+  }
+  @media (max-width: 720px) { .mode-bar { grid-template-columns: repeat(3, 1fr); } }
+  .mode-btn {
+    background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 9px 6px;
+    font-size: 0.76rem; font-weight: 800; color: var(--text); cursor: pointer; text-align: center;
+  }
+  .mode-btn.active { border-color: var(--primary); background: #e0e7ff; color: var(--primary); }
+  .mode-btn.exam-tab { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+  .mode-btn.exam-tab.active { border-color: #d97706; background: #fef3c7; color: #78350f; }
+
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
   .unit-card {
-    background: white; border-radius: 16px; padding: 14px; border: 2px solid #e2e8f0;
-    cursor: pointer; transition: transform 0.15s; position: relative; overflow: hidden;
+    background: #fff; border-radius: 16px; padding: 14px; border: 2px solid #e2e8f0;
+    cursor: pointer; position: relative; transition: transform 0.12s;
   }
   .unit-card:active { transform: scale(0.98); }
-  .unit-card.locked { background: #f8fafc; border-color: #cbd5e1; opacity: 0.92; }
-  .unit-num { font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
-  .unit-title { font-size: 1rem; font-weight: 800; margin: 4px 0; }
-  .unit-vi { font-size: 0.82rem; color: var(--muted); }
-  .lock-tag {
-    position: absolute; top: 10px; right: 10px; background: #fef3c7; color: #b45309;
-    font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; border: 1px solid #fcd34d;
+  .unit-card.locked { background: #f8fafc; border-color: #cbd5e1; }
+  .tag { position: absolute; top: 10px; right: 10px; font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .tag-free { background: #d1fae5; color: #065f46; }
+  .tag-lock { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .u-code { font-size: 0.74rem; font-weight: 800; color: var(--primary); }
+  .u-en { font-size: 1rem; font-weight: 800; margin: 4px 0 2px; }
+  .u-vi { font-size: 0.82rem; color: var(--muted); }
+  .u-score { margin-top: 8px; font-size: 0.75rem; font-weight: 800; color: var(--success); }
+
+  .card { background: #fff; border-radius: 18px; padding: 18px; border: 1px solid #e2e8f0; box-shadow: 0 4px 14px rgba(15,23,42,0.04); margin-bottom: 14px; }
+  .btn { border: none; border-radius: 11px; padding: 10px 14px; font-weight: 800; font-size: 0.85rem; cursor: pointer; }
+  .btn-pri { background: var(--primary); color: #fff; }
+  .btn-sec { background: #e2e8f0; color: var(--text); }
+  .btn-acc { background: var(--accent); color: #fff; }
+  .btn-ok { background: var(--success); color: #fff; }
+  .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
+
+  .flashcard {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #c7d2fe; border-radius: 20px; padding: 20px; text-align: center; margin: 12px 0;
   }
-  .free-tag {
-    position: absolute; top: 10px; right: 10px; background: #d1fae5; color: #065f46;
-    font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+  .fc-emoji { font-size: 3.3rem; }
+  .fc-word { font-size: 1.8rem; font-weight: 900; color: var(--primary); margin: 4px 0 2px; }
+  .fc-ipa { font-size: 0.9rem; color: var(--muted); }
+  .fc-vi { font-size: 1.05rem; font-weight: 700; margin: 6px 0 10px; }
+  .fc-ex { background: #eef2ff; padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; color: #1e1b4b; margin-bottom: 12px; }
+
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 10px; margin-top: 12px; }
+  .v-item { border: 2px solid #e2e8f0; border-radius: 14px; padding: 10px; text-align: center; cursor: pointer; background: #fff; transition: border-color 0.12s; }
+  .v-item:hover, .v-item.active-word { border-color: var(--primary); background: #eef2ff; }
+
+  .opt-btn {
+    display: block; width: 100%; text-align: left; padding: 11px 14px; margin: 8px 0;
+    border: 2px solid #e2e8f0; border-radius: 12px; background: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer;
   }
-  /* Modal & License */
-  .modal-backdrop {
+  .opt-btn.selected { border-color: var(--primary); background: #e0e7ff; color: var(--primary); }
+  .opt-btn.ok { background: #d1fae5; border-color: #059669; color: #064e3b; }
+  .opt-btn.no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  /* Interactive Exercise Box inside Unit */
+  .practice-box {
+    background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+    border: 2px solid #a5b4fc; border-radius: 18px; padding: 16px; margin-top: 16px;
+  }
+  .prac-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+  .prac-tab {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 7px 12px;
+    font-size: 0.78rem; font-weight: 800; color: var(--text); cursor: pointer;
+  }
+  .prac-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match-btn {
+    width: 100%; padding: 10px 12px; margin-bottom: 8px; border-radius: 12px;
+    border: 2px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer; text-align: center;
+  }
+  .match-btn.sel { border-color: var(--primary); background: #e0e7ff; color: var(--primary); }
+  .match-btn.done { border-color: #059669; background: #d1fae5; color: #065f46; opacity: 0.75; pointer-events: none; }
+  .match-btn.err { border-color: #dc2626; background: #fee2e2; }
+
+  .word-tile {
+    display: inline-block; margin: 4px; padding: 8px 12px; border-radius: 10px;
+    border: 2px solid #c7d2fe; background: #fff; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+  }
+  .word-tile.used { opacity: 0.35; pointer-events: none; }
+
+  .letter-chip {
+    display: inline-block; margin: 4px; padding: 9px 13px; border-radius: 10px;
+    border: 2px solid #cbd5e1; background: #f8fafc; font-weight: 900; font-size: 1rem; cursor: pointer;
+  }
+  .letter-chip.used { opacity: 0.35; pointer-events: none; }
+
+  .exam-banner {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px;
+  }
+  .exam-q-box {
+    border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; margin-bottom: 12px; background: #fff;
+  }
+  .q-badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: #e0e7ff; color: var(--primary); margin-bottom: 8px;
+  }
+  .cert-box {
+    border: 4px double #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border-radius: 20px; padding: 22px; text-align: center; margin-top: 14px;
+  }
+
+  .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .f-chip {
+    padding: 6px 11px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #fff;
+    font-size: 0.76rem; font-weight: 800; cursor: pointer; color: var(--muted);
+  }
+  .f-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .modal-bg {
     position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999;
     display: none; align-items: center; justify-content: center; padding: 16px;
   }
-  .modal-backdrop.open { display: flex; }
-  .modal-box {
-    background: white; border-radius: 20px; max-width: 440px; width: 100%; padding: 22px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.25); animation: pop 0.2s ease;
-  }
-  @keyframes pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .device-box {
+  .modal-bg.open { display: flex; }
+  .modal-card { background: #fff; border-radius: 20px; max-width: 440px; width: 100%; padding: 22px; }
+  .inp { width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 11px; font-size: 0.95rem; margin: 8px 0; }
+  .dev-box {
     background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 12px; padding: 10px;
-    display: flex; justify-content: space-between; align-items: center; margin: 12px 0;
+    display: flex; justify-content: space-between; align-items: center; margin: 10px 0;
   }
-  .device-code { font-family: monospace; font-size: 1.05rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
-  .input-key {
-    width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px;
-    font-family: monospace; font-size: 1rem; text-transform: uppercase; margin: 8px 0;
-  }
-  .btn-primary {
-    width: 100%; background: var(--primary); color: white; border: none; padding: 12px;
-    border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
-  }
-  .btn-secondary {
-    background: #e2e8f0; color: var(--text); border: none; padding: 8px 12px;
-    border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
-  }
-  /* Study & Game Views */
-  .panel { background: white; border-radius: 18px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
-  .vocab-card {
-    border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer;
-    background: #fff;
-  }
-  .vocab-card:active { background: #eef2ff; border-color: var(--primary); }
-  .vocab-emoji { font-size: 2.4rem; margin-bottom: 6px; }
-  .vocab-en { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
-  .vocab-ipa { font-size: 0.75rem; color: var(--muted); }
-  .vocab-vi { font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
-  .quiz-opt {
-    display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0;
-    border: 2px solid #e2e8f0; border-radius: 12px; background: white; font-size: 0.95rem; font-weight: 700; cursor: pointer;
-  }
-  .quiz-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
-  .quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-  .install-banner {
-    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px 14px;
-    margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.82rem;
-  }
+@media(max-width:520px){
+ #writeForm label {display:block; margin-bottom:8px}
+ #writing {box-sizing:border-box;max-width:100%;font-size:16px}
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-top">
+  <div class="hdr-row">
     <div class="brand">
-      🎓 English Kids Primary
-      <span id="licenseBadge" class="badge-trial" onclick="openLicenseModal()">🔒 Bản Dùng Thử</span>
+      🎓 English Kids Primary <span class="pill-status pill-trial">92 bài học</span>
     </div>
-    <div class="header-actions">
-      <button class="btn-hdr" onclick="switchView('dict')">📖 Từ điển</button>
-      <button class="btn-hdr gold" onclick="openLicenseModal()">Thông tin dùng thử</button>
+    <div class="hdr-btns">
+      <button class="hdr-btn" onclick="setMode('exam')">📝 Thi & Kiểm tra</button>
     </div>
   </div>
-  <div class="grade-bar" id="gradeBar"></div>
+  <div class="grade-tabs" id="gradeTabs"></div>
 </header>
 
-<div class="container">
-  <div id="installBanner" class="install-banner" style="display:none;">
-    <span>📲 <b>Cài đặt App lên điện thoại</b> để bé học mượt mà không cần mạng!</span>
-    <button class="btn-secondary" style="background:#f59e0b;color:#fff;" onclick="triggerInstall()">Cài ngay</button>
+<div class="wrap">
+  <div class="top-stats">
+    <div class="stat-box">
+      <div><div class="stat-lbl">SAO THƯỞNG</div><div class="stat-val" id="starCount">⭐ 0</div></div>
+      <span>🏆</span>
+    </div>
+    <div class="stat-box">
+      <div><div class="stat-lbl">ĐÃ ĐẠT UNIT</div><div class="stat-val" id="passedUnitCount">✅ 0</div></div>
+      <span>📋</span>
+    </div>
+    <div class="stat-box">
+      <div><div class="stat-lbl">THI CUỐI KHÓA</div><div class="stat-val" id="finalBestScore">🏅 Chưa thi</div></div>
+      <span>🎓</span>
+    </div>
+    <div class="stat-box">
+      <div><div class="stat-lbl">TỪ CẦN ÔN</div><div class="stat-val" id="reviewCount">📌 0</div></div>
+      <span>📝</span>
+    </div>
   </div>
 
-  <div class="nav-pills">
-    <div class="nav-pill active" id="pill-units" onclick="switchView('units')">📚 Bài học</div>
-    <div class="nav-pill" id="pill-practice" onclick="switchView('practice')">🎯 4 Kỹ năng</div>
-    <div class="nav-pill" id="pill-game" onclick="switchView('game')">🎮 Trò chơi</div>
-    <div class="nav-pill" id="pill-dict" onclick="switchView('dict')">📖 Từ điển</div>
+  <div class="mode-bar">
+    <button class="mode-btn active" id="m-units" onclick="setMode('units')">📚 Bài học & Bài tập</button>
+    <button class="mode-btn" id="m-vocab" onclick="setMode('vocab')">🔤 Ghép Chữ & Đọc</button>
+    <button class="mode-btn" id="m-skills" onclick="setMode('skills')">🎯 Luyện 4 Kỹ năng</button>
+    <button class="mode-btn exam-tab" id="m-exam" onclick="setMode('exam')">📝 Thi Chủ Đề & Cuối Khóa</button>
+    <button class="mode-btn" id="m-games" onclick="setMode('games')">🎮 Trò chơi</button>
+    <button class="mode-btn" id="m-family" onclick="setMode('family')">Phụ huynh</button>
+    <button class="mode-btn" id="m-dict"  onclick="setMode('dict')">📖 Từ điển V-A</button>
   </div>
 
-  <div id="mainContent"></div>
+  <p hidden role="status" id="voiceNotice">Chưa có giọng tiếng Anh cục bộ. Để nghe, hãy bật giọng tiếng Anh trên thiết bị.</p><div id="viewRoot"></div>
 </div>
 
-<dialog id="licenseModal"><p>Bản kiểm thử mở 3 bài đầu mỗi lớp. Kích hoạt bản đầy đủ chưa có trong bản này.</p><button onclick="document.querySelector('dialog').close()">Đóng</button></dialog><script>
-const CURRICULUM = {
-  1: [
-    { u: 1, en: "In the school playground", vi: "Ở sân trường", words: [["ball","bóng","⚽","/bɔːl/"],["bike","xe đạp","🚲","/baɪk/"],["book","quyển sách","📘","/bʊk/"],["bill","bạn Bill","👦","/bɪl/"]], sent: "Hi, I'm Bill. / Bye, Bill." },
-    { u: 2, en: "In the dining room", vi: "Trong phòng ăn", words: [["cake","bánh ngọt","🍰","/keɪk/"],["car","xe ô tô","🚗","/kɑːr/"],["cat","con mèo","🐱","/kæt/"],["cup","cái cốc","🥤","/kʌp/"]], sent: "I have a car. / I have a cake." },
-    { u: 3, en: "At the street market", vi: "Ở chợ", words: [["apple","quả táo","🍎","/ˈæp.l/"],["bag","cái túi","🎒","/bæɡ/"],["can","lon nước","🥫","/kæn/"],["hat","cái mũ","👒","/hæt/"]], sent: "This is my bag. / This is my hat." },
-    { u: 4, en: "In the bedroom", vi: "Trong phòng ngủ", words: [] },
-    { u: 5, en: "At the fish and chip shop", vi: "Ở cửa hàng cá & khoai", words: [] },
-    { u: 6, en: "In the classroom", vi: "Trong lớp học", words: [] },
-    { u: 7, en: "In the garden", vi: "Trong vườn", words: [] },
-    { u: 8, en: "In the park", vi: "Trong công viên", words: [] },
-    { u: 9, en: "In the shop", vi: "Trong cửa hàng", words: [] },
-    { u: 10, en: "At the zoo", vi: "Ở sở thú", words: [] },
-    { u: 11, en: "At the bus stop", vi: "Ở trạm xe buýt", words: [] },
-    { u: 12, en: "At the lake", vi: "Ở bờ hồ", words: [] },
-    { u: 13, en: "In the school canteen", vi: "Ở căng-tin trường", words: [] },
-    { u: 14, en: "In the toy shop", vi: "Trong tiệm đồ chơi", words: [] },
-    { u: 15, en: "At the football match", vi: "Ở trận bóng đá", words: [] },
-    { u: 16, en: "At home", vi: "Ở nhà", words: [] },
-  ],
-  2: [
-    { u: 1, en: "At my birthday party", vi: "Ở tiệc sinh nhật", words: [["pasta","mì Ý","🍝","/ˈpæs.tə/"],["pizza","bánh pizza","🍕","/ˈpiːt.sə/"],["popcorn","bỏng ngô","🍿","/ˈpɒp.kɔːn/"],["party","bữa tiệc","🥳","/ˈpɑː.ti/"]], sent: "The pasta is yummy. / The pizza is yummy." },
-    { u: 2, en: "In the backyard", vi: "Ở sân sau", words: [["kite","con diều","🪁","/kaɪt/"],["bike","xe đạp","🚲","/baɪk/"],["kitten","mèo con","🐱","/ˈkɪt.ən/"],["flying","đang thả diều","🌬️","/ˈflaɪ.ɪŋ/"]], sent: "Is he flying a kite? - Yes, he is." },
-    { u: 3, en: "At the seaside", vi: "Ở bờ biển", words: [["sail","cánh buồm","⛵","/seɪl/"],["sand","cát biển","🏖️","/sænd/"],["sea","biển cả","🌊","/siː/"],["sun","mặt trời","☀️","/sʌn/"]], sent: "Let's look at the sea! / Let's look at the sand!" },
-    { u: 4, en: "In the countryside", vi: "Ở miền quê", words: [] },
-    { u: 5, en: "In the classroom", vi: "Trong lớp học", words: [] },
-    { u: 6, en: "On the farm", vi: "Ở nông trại", words: [] },
-    { u: 7, en: "In the kitchen", vi: "Trong nhà bếp", words: [] },
-    { u: 8, en: "In the village", vi: "Trong ngôi làng", words: [] },
-    { u: 9, en: "In the grocery store", vi: "Ở cửa hàng tạp hóa", words: [] },
-    { u: 10, en: "At the zoo", vi: "Ở sở thú", words: [] },
-    { u: 11, en: "In the playground", vi: "Ở sân chơi", words: [] },
-    { u: 12, en: "At the café", vi: "Ở quán cà phê", words: [] },
-    { u: 13, en: "In the maths class", vi: "Trong giờ học Toán", words: [] },
-    { u: 14, en: "At home", vi: "Ở nhà", words: [] },
-    { u: 15, en: "In the clothes shop", vi: "Ở cửa hàng quần áo", words: [] },
-    { u: 16, en: "At the campsite", vi: "Ở khu cắm trại", words: [] },
-  ],
-  3: [
-    { u: 1, en: "Hello", vi: "Xin chào", words: [["hello","xin chào","👋","/həˈləʊ/"],["fine","khỏe","😊","/faɪn/"],["thank you","cảm ơn","🙏","/ˈθæŋk juː/"],["goodbye","tạm biệt","🙋","/ˌɡʊdˈbaɪ/"]], sent: "How are you? - Fine, thank you." },
-    { u: 2, en: "Our names", vi: "Tên của chúng mình", words: [["name","tên","📛","/neɪm/"],["what","cái gì","❓","/wɒt/"],["old","tuổi","🎂","/əʊld/"],["eight","8 tuổi","8️⃣","/eɪt/"]], sent: "What's your name? - My name's Nam. How old are you?" },
-    { u: 3, en: "Our friends", vi: "Bạn bè của chúng mình", words: [["friend","người bạn","🤝","/frend/"],["that","kia là","👉","/ðæt/"],["teacher","giáo viên","👩‍🏫","/ˈtiː.tʃər/"],["pupil","học sinh","🎒","/ˈpjuː.pəl/"]], sent: "Is that Bill? - Yes, it is. / No, it isn't." },
-    { u: 4, en: "Our bodies", vi: "Cơ thể của chúng mình", words: [] },
-    { u: 5, en: "My hobbies", vi: "Sở thích của mình", words: [] },
-    { u: 6, en: "Our school", vi: "Ngôi trường của chúng mình", words: [] },
-    { u: 7, en: "Classroom instructions", vi: "Hiệu lệnh trong lớp", words: [] },
-    { u: 8, en: "My school things", vi: "Đồ dùng học tập", words: [] },
-    { u: 9, en: "Colours", vi: "Màu sắc", words: [] },
-    { u: 10, en: "Break time activities", vi: "Hoạt động giờ ra chơi", words: [] },
-    { u: 11, en: "My family", vi: "Gia đình của mình", words: [] },
-    { u: 12, en: "Jobs", vi: "Nghề nghiệp", words: [] },
-    { u: 13, en: "My house", vi: "Ngôi nhà của mình", words: [] },
-    { u: 14, en: "My bedroom", vi: "Phòng ngủ của mình", words: [] },
-    { u: 15, en: "At the dining table", vi: "Ở bàn ăn", words: [] },
-    { u: 16, en: "My pets", vi: "Thú cưng của mình", words: [] },
-    { u: 17, en: "Our toys", vi: "Đồ chơi của chúng mình", words: [] },
-    { u: 18, en: "Playing and doing", vi: "Vui chơi và làm việc", words: [] },
-    { u: 19, en: "Outdoor activities", vi: "Hoạt động ngoài trời", words: [] },
-    { u: 20, en: "At the zoo", vi: "Ở sở thú", words: [] },
-  ],
-  4: [
-    { u: 1, en: "My friends", vi: "Bạn bè của tôi", words: [["vietnam","Việt Nam","🇻🇳","/ˌvjetˈnæm/"],["britain","nước Anh","🇬🇧","/ˈbrɪt.ən/"],["japan","Nhật Bản","🇯🇵","/dʒəˈpæn/"],["america","nước Mỹ","🇺🇸","/əˈmer.ɪ.kə/"]], sent: "Where are you from? - I'm from Viet Nam. Where's she from?" },
-    { u: 2, en: "Time and daily routines", vi: "Thời gian và sinh hoạt", words: [["get up","thức dậy","⏰","/ɡet ʌp/"],["have breakfast","ăn sáng","🥐","/hæv ˈbrek.fəst/"],["go to school","đi học","🎒","/ɡəʊ tuː skuːl/"],["go to bed","đi ngủ","🛌","/ɡəʊ tuː bed/"]], sent: "What time is it? - It's six thirty. What time do you get up?" },
-    { u: 3, en: "My week", vi: "Tuần của tôi", words: [["monday","Thứ Hai","📅","/ˈmʌn.deɪ/"],["wednesday","Thứ Tư","📅","/ˈwenz.deɪ/"],["friday","Thứ Sáu","📅","/ˈfraɪ.deɪ/"],["sunday","Chủ Nhật","🌞","/ˈsʌn.deɪ/"]], sent: "What day is it today? - It's Monday. What do you do on Sundays?" },
-    { u: 4, en: "My birthday party", vi: "Tiệc sinh nhật của tôi", words: [] },
-    { u: 5, en: "Things we can do", vi: "Những việc chúng ta có thể làm", words: [] },
-    { u: 6, en: "Our school facilities", vi: "Cơ sở vật chất trường học", words: [] },
-    { u: 7, en: "Our timetables", vi: "Thời khóa biểu của chúng tôi", words: [] },
-    { u: 8, en: "My favourite subjects", vi: "Môn học yêu thích", words: [] },
-    { u: 9, en: "Our sports day", vi: "Ngày hội thể thao", words: [] },
-    { u: 10, en: "Our summer holidays", vi: "Kỳ nghỉ hè của chúng tôi", words: [] },
-    { u: 11, en: "My home", vi: "Nhà của tôi", words: [] },
-    { u: 12, en: "Jobs", vi: "Nghề nghiệp", words: [] },
-    { u: 13, en: "Appearance", vi: "Ngoại hình", words: [] },
-    { u: 14, en: "Daily activities", vi: "Hoạt động hằng ngày", words: [] },
-    { u: 15, en: "My family's weekends", vi: "Cuối tuần của gia đình", words: [] },
-    { u: 16, en: "Weather", vi: "Thời tiết", words: [] },
-    { u: 17, en: "In the city", vi: "Trong thành phố", words: [] },
-    { u: 18, en: "At the shopping centre", vi: "Ở trung tâm mua sắm", words: [] },
-    { u: 19, en: "The animal world", vi: "Thế giới động vật", words: [] },
-    { u: 20, en: "At summer camp", vi: "Ở trại hè", words: [] },
-  ],
-  5: [
-    { u: 1, en: "All about me!", vi: "Tất cả về tôi!", words: [["city","thành phố","🏙️","/ˈsɪt.i/"],["countryside","nông thôn","🌾","/ˈkʌn.tri.saɪd/"],["dolphin","cá heo","🐬","/ˈdɒl.fɪn/"],["pink","màu hồng","🩷","/pɪŋk/"]], sent: "Can you tell me about yourself? - I'm in Class 5A. I live in the city." },
-    { u: 2, en: "Our homes", vi: "Ngôi nhà của chúng ta", words: [["flat","căn hộ","🏢","/flæt/"],["house","ngôi nhà","🏠","/haʊs/"],["tower","tòa tháp","🗼","/ˈtaʊ.ər/"],["address","địa chỉ","📍","/əˈdres/"]], sent: "Do you live in this building? - Yes, I do. What's your address?" },
-    { u: 3, en: "My foreign friends", vi: "Những người bạn nước ngoài", words: [["australian","người Úc","🇦🇺","/ɒsˈtreɪ.li.ən/"],["malaysian","người Malaysia","🇲🇾","/məˈleɪ.ʒən/"],["active","năng động","⚡","/ˈæk.tɪv/"],["friendly","thân thiện","🤗","/ˈfrend.li/"]], sent: "What nationality is he? - He's Australian. What's he like? - He's friendly." },
-    { u: 4, en: "Our free-time activities", vi: "Hoạt động lúc rảnh rỗi", words: [] },
-    { u: 5, en: "My future job", vi: "Nghề nghiệp tương lai", words: [] },
-    { u: 6, en: "Our school rooms", vi: "Các phòng ở trường", words: [] },
-    { u: 7, en: "Our favourite school activities", vi: "Hoạt động trường học yêu thích", words: [] },
-    { u: 8, en: "In our classroom", vi: "Trong lớp học của chúng ta", words: [] },
-    { u: 9, en: "Our outdoor activities", vi: "Hoạt động ngoài trời", words: [] },
-    { u: 10, en: "Our school trip", vi: "Chuyến dã ngoại của trường", words: [] },
-    { u: 11, en: "Family time", vi: "Thời gian bên gia đình", words: [] },
-    { u: 12, en: "Our Tet holiday", vi: "Kỳ nghỉ Tết của chúng ta", words: [] },
-    { u: 13, en: "Our special days", vi: "Những ngày đặc biệt", words: [] },
-    { u: 14, en: "Staying healthy", vi: "Giữ gìn sức khỏe", words: [] },
-    { u: 15, en: "Our health", vi: "Sức khỏe của chúng ta", words: [] },
-    { u: 16, en: "Seasons and the weather", vi: "Các mùa và thời tiết", words: [] },
-    { u: 17, en: "Stories for children", vi: "Truyện thiếu nhi", words: [] },
-    { u: 18, en: "Means of transport", vi: "Phương tiện giao thông", words: [] },
-    { u: 19, en: "Places of interest", vi: "Danh lam thắng cảnh", words: [] },
-    { u: 20, en: "Our summer holidays", vi: "Kỳ nghỉ hè của chúng ta", words: [] },
-  ]
+<script>
+const mem = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return mem[k] || null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){ mem[k] = v; } }
 };
-function isUnitUnlocked(grade, i){return i < 3;}
-function openLicenseModal(){document.querySelector('dialog').showModal();}
-let currentGrade = 1;
-let currentView = 'units';
-let selectedUnit = null;
-let deferredPrompt = null;
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  document.getElementById('installBanner').style.display = 'flex';
-});
+function isUnlocked(grade, idx){ return Number.isInteger(idx) && idx >= 0 && idx < (CURRICULUM[grade]?.length ?? 0); }
 
-function triggerInstall() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt = null;
-    document.getElementById('installBanner').style.display = 'none';
-  } else {
-    alert('Trên iPhone (Safari): Bấm nút Chia sẻ (Share ⬆️) ở thanh dưới cùng → chọn "Thêm vào MH chính" (Add to Home Screen).');
+const CURRICULUM = {"1": [{"u": 1, "en": "In the school playground", "vi": "Ở sân trường", "words": [["ball", "bóng", "⚽", "/bɔːl/"], ["bike", "xe đạp", "🚲", "/baɪk/"], ["book", "quyển sách", "📘", "/bʊk/"], ["bill", "bạn Bill", "👦", "/bɪl/"]], "sent": "Hi, I'm Bill. / Bye, Bill."}, {"u": 2, "en": "In the dining room", "vi": "Trong phòng ăn", "words": [["cake", "bánh ngọt", "🍰", "/keɪk/"], ["car", "xe ô tô", "🚗", "/kɑːr/"], ["cat", "con mèo", "🐱", "/kæt/"], ["cup", "cái cốc", "🥤", "/kʌp/"]], "sent": "I have a car. / I have a cake."}, {"u": 3, "en": "At the street market", "vi": "Ở chợ", "words": [["apple", "quả táo", "🍎", "/ˈæp.l/"], ["bag", "cái túi", "🎒", "/bæɡ/"], ["can", "lon nước", "🥫", "/kæn/"], ["hat", "cái mũ", "👒", "/hæt/"]], "sent": "This is my bag. / This is my hat."}, {"u": 4, "en": "In the bedroom", "vi": "Trong phòng ngủ", "words": [["door", "cánh cửa", "🚪", "/dɔːr/"], ["duck", "con vịt", "🦆", "/dʌk/"], ["dog", "con chó", "🐶", "/dɒɡ/"], ["desk", "bàn học", "🪑", "/desk/"]], "sent": "This is a dog. / This is a desk."}, {"u": 5, "en": "At the fish and chip shop", "vi": "Ở cửa hàng cá & khoai", "words": [["fish", "con cá", "🐟", "/fɪʃ/"], ["chips", "khoai tây chiên", "🍟", "/tʃɪps/"], ["milk", "sữa", "🥛", "/mɪlk/"], ["chicken", "thịt gà", "🍗", "/ˈtʃɪk.ɪn/"]], "sent": "I like milk. / I like fish."}, {"u": 6, "en": "In the classroom", "vi": "Trong lớp học", "words": [["red", "màu đỏ", "🟥", "/red/"], ["pencil", "bút chì", "✏️", "/ˈpen.səl/"], ["bell", "cái chuông", "🔔", "/bel/"], ["pen", "bút mực", "🖊️", "/pen/"]], "sent": "It's a red pen. / It's a red pencil."}, {"u": 7, "en": "In the garden", "vi": "Trong vườn", "words": [["girl", "bé gái", "👧", "/ɡɜːl/"], ["garden", "khu vườn", "🏡", "/ˈɡɑː.dən/"], ["goat", "con dê", "🐐", "/ɡəʊt/"], ["gate", "cái cổng", "⛩️", "/ɡeɪt/"]], "sent": "There's a goat. / There's a gate."}, {"u": 8, "en": "In the park", "vi": "Trong công viên", "words": [["hand", "bàn tay", "✋", "/hænd/"], ["head", "cái đầu", "🧑", "/hed/"], ["horse", "con ngựa", "🐴", "/hɔːs/"], ["hair", "mái tóc", "💇", "/heər/"]], "sent": "Touch your head! / Touch your hair!"}, {"u": 9, "en": "In the shop", "vi": "Trong cửa hàng", "words": [["clocks", "đồng hồ", "⏰", "/klɒks/"], ["locks", "ổ khóa", "🔒", "/lɒks/"], ["mops", "cây lau nhà", "🧹", "/mɒps/"], ["pots", "cái nồi", "🍲", "/pɒts/"]], "sent": "How many clocks? - Two clocks."}, {"u": 10, "en": "At the zoo", "vi": "Ở sở thú", "words": [["mango", "quả xoài", "🥭", "/ˈmæŋ.ɡəʊ/"], ["monkey", "con khỉ", "🐒", "/ˈmʌŋ.ki/"], ["mother", "mẹ", "👩", "/ˈmʌð.ər/"], ["mouse", "con chuột", "🐭", "/maʊs/"]], "sent": "That's a monkey. / That's a mango."}, {"u": 11, "en": "At the bus stop", "vi": "Ở trạm xe buýt", "words": [["bus", "xe buýt", "🚌", "/bʌs/"], ["run", "chạy", "🏃", "/rʌn/"], ["sun", "mặt trời", "☀️", "/sʌn/"], ["truck", "xe tải", "🚚", "/trʌk/"]], "sent": "He's running. / She's running."}, {"u": 12, "en": "At the lake", "vi": "Ở bờ hồ", "words": [["lake", "cái hồ", "🏞️", "/leɪk/"], ["leaf", "chiếc lá", "🍃", "/liːf/"], ["lemons", "quả chanh", "🍋", "/ˈlem.ənz/"], ["lucy", "bạn Lucy", "👧", "/ˈluː.si/"]], "sent": "Look at the lemons. / Look at the lake."}, {"u": 13, "en": "In the school canteen", "vi": "Ở căng-tin trường", "words": [["noodles", "mì sợi", "🍜", "/ˈnuː.dəlz/"], ["nuts", "các loại hạt", "🥜", "/nʌts/"], ["bananas", "quả chuối", "🍌", "/bəˈnɑː.nəz/"], ["nick", "bạn Nick", "👦", "/nɪk/"]], "sent": "He's having noodles. / She's having bananas."}, {"u": 14, "en": "In the toy shop", "vi": "Trong tiệm đồ chơi", "words": [["teddy bear", "gấu bông", "🧸", "/ˈted.i beər/"], ["tiger", "con hổ", "🐯", "/ˈtaɪ.ɡər/"], ["top", "con quay", "🪀", "/tɒp/"], ["turtle", "con rùa", "🐢", "/ˈtɜː.təl/"]], "sent": "I can see a tiger. / I can see a turtle."}, {"u": 15, "en": "At the football match", "vi": "Ở trận bóng đá", "words": [["face", "khuôn mặt", "😊", "/feɪs/"], ["father", "bố", "👨", "/ˈfɑː.ðər/"], ["foot", "bàn chân", "🦶", "/fʊt/"], ["football", "bóng đá", "⚽", "/ˈfʊt.bɔːl/"]], "sent": "Point to your hand. / Point to your foot."}, {"u": 16, "en": "At home", "vi": "Ở nhà", "words": [["washing", "đang rửa", "🧼", "/ˈwɒʃ.ɪŋ/"], ["water", "nước", "💧", "/ˈwɔː.tər/"], ["window", "cửa sổ", "🪟", "/ˈwɪn.dəʊ/"], ["wendy", "bạn Wendy", "👧", "/ˈwen.di/"]], "sent": "How many windows can you see? - I can see six."}], "2": [{"u": 1, "en": "At my birthday party", "vi": "Ở tiệc sinh nhật", "words": [["pasta", "mì Ý", "🍝", "/ˈpæs.tə/"], ["pizza", "bánh pizza", "🍕", "/ˈpiːt.sə/"], ["popcorn", "bỏng ngô", "🍿", "/ˈpɒp.kɔːn/"], ["party", "bữa tiệc", "🥳", "/ˈpɑː.ti/"]], "sent": "The pasta is yummy. / The pizza is yummy."}, {"u": 2, "en": "In the backyard", "vi": "Ở sân sau", "words": [["kite", "con diều", "🪁", "/kaɪt/"], ["bike", "xe đạp", "🚲", "/baɪk/"], ["kitten", "mèo con", "🐱", "/ˈkɪt.ən/"], ["flying", "đang thả diều", "🌬️", "/ˈflaɪ.ɪŋ/"]], "sent": "Is he flying a kite? - Yes, he is."}, {"u": 3, "en": "At the seaside", "vi": "Ở bờ biển", "words": [["sail", "cánh buồm", "⛵", "/seɪl/"], ["sand", "cát biển", "🏖️", "/sænd/"], ["sea", "biển cả", "🌊", "/siː/"], ["sun", "mặt trời", "☀️", "/sʌn/"]], "sent": "Let's look at the sea! / Let's look at the sand!"}, {"u": 4, "en": "In the countryside", "vi": "Ở miền quê", "words": [["rainbow", "cầu vồng", "🌈", "/ˈreɪn.bəʊ/"], ["river", "dòng sông", "🏞️", "/ˈrɪv.ər/"], ["road", "con đường", "🛣️", "/rəʊd/"], ["rabbit", "con thỏ", "🐇", "/ˈræb.ɪt/"]], "sent": "What can you see? - I can see a rainbow."}, {"u": 5, "en": "In the classroom", "vi": "Trong lớp học", "words": [["question", "câu hỏi", "❓", "/ˈkwes.tʃən/"], ["square", "hình vuông", "🟦", "/skweər/"], ["quiz", "câu đố", "🧩", "/kwɪz/"], ["answering", "đang trả lời", "🙋", "/ˈɑːn.sər.ɪŋ/"]], "sent": "What's she doing? - She's colouring a square."}, {"u": 6, "en": "On the farm", "vi": "Ở nông trại", "words": [["box", "cái hộp", "📦", "/bɒks/"], ["fox", "con cáo", "🦊", "/fɒks/"], ["ox", "con bò đực", "🐂", "/ɒks/"], ["farm", "nông trại", "🚜", "/fɑːm/"]], "sent": "Is there a fox? - Yes, there is."}, {"u": 7, "en": "In the kitchen", "vi": "Trong nhà bếp", "words": [["jam", "mứt trái cây", "🍓", "/dʒæm/"], ["jelly", "thạch rau câu", "🍮", "/ˈdʒel.i/"], ["juice", "nước ép", "🧃", "/dʒuːs/"], ["kitchen", "nhà bếp", "🍳", "/ˈkɪtʃ.ən/"]], "sent": "Pass me the jam, please. - Here you are."}, {"u": 8, "en": "In the village", "vi": "Trong ngôi làng", "words": [["van", "xe tải nhỏ", "🚐", "/væn/"], ["village", "ngôi làng", "🏘️", "/ˈvɪl.ɪdʒ/"], ["volleyball", "bóng chuyền", "🏐", "/ˈvɒl.i.bɔːl/"], ["draw", "vẽ tranh", "🎨", "/drɔː/"]], "sent": "Can you draw a van? - Yes, I can."}, {"u": 9, "en": "In the grocery store", "vi": "Ở cửa hàng tạp hóa", "words": [["yams", "khoai mỡ", "🍠", "/jæmz/"], ["yogurt", "sữa chua", "🍨", "/ˈjɒɡ.ət/"], ["yo-yo", "con quay yo-yo", "🪀", "/ˈjəʊ.jəʊ/"], ["store", "cửa hàng", "🏪", "/stɔːr/"]], "sent": "What do you want? - I want some yogurt."}, {"u": 10, "en": "At the zoo", "vi": "Ở sở thú", "words": [["zebu", "bò u", "🐂", "/ˈziː.buː/"], ["zebra", "ngựa vằn", "🦓", "/ˈzeb.rə/"], ["zoo", "sở thú", "🦁", "/zuː/"], ["animal", "động vật", "🐾", "/ˈæn.ɪ.məl/"]], "sent": "Do you like the zebra? - Yes, I do."}, {"u": 11, "en": "In the playground", "vi": "Ở sân chơi", "words": [["sliding", "trượt cầu trượt", "🛝", "/ˈslaɪ.dɪŋ/"], ["riding", "đạp xe", "🚴", "/ˈraɪ.dɪŋ/"], ["driving", "lái xe", "🚗", "/ˈdraɪ.vɪŋ/"], ["play", "vui chơi", "🤸", "/pleɪ/"]], "sent": "They're sliding. / They're riding bikes."}, {"u": 12, "en": "At the café", "vi": "Ở quán cà phê", "words": [["grapes", "quả nho", "🍇", "/ɡreɪps/"], ["cake", "bánh kem", "🎂", "/keɪk/"], ["table", "cái bàn", "🪑", "/ˈteɪ.bəl/"], ["eating", "đang ăn", "🍽️", "/ˈiː.tɪŋ/"]], "sent": "The grapes are on the table."}, {"u": 13, "en": "In the maths class", "vi": "Trong giờ học Toán", "words": [["eleven", "số 11", "1️⃣1️⃣", "/ɪˈlev.ən/"], ["twelve", "số 12", "1️⃣2️⃣", "/twelv/"], ["thirteen", "số 13", "1️⃣3️⃣", "/ˌθɜːˈtiːn/"], ["fourteen", "số 14", "1️⃣4️⃣", "/ˌfɔːˈtiːn/"], ["fifteen", "số 15", "1️⃣5️⃣", "/ˌfɪfˈtiːn/"]], "sent": "What number is it? - It's fifteen."}, {"u": 14, "en": "At home", "vi": "Ở nhà", "words": [["sixteen", "số 16", "1️⃣6️⃣", "/ˌsɪksˈtiːn/"], ["seventeen", "số 17", "1️⃣7️⃣", "/ˌsev.ənˈtiːn/"], ["eighteen", "số 18", "1️⃣8️⃣", "/ˌeɪˈtiːn/"], ["nineteen", "số 19", "1️⃣9️⃣", "/ˌnaɪnˈtiːn/"], ["twenty", "số 20", "2️⃣0️⃣", "/ˈtwen.ti/"]], "sent": "There are twenty books on the shelf."}, {"u": 15, "en": "In the clothes shop", "vi": "Ở cửa hàng quần áo", "words": [["shirts", "áo sơ mi", "👔", "/ʃɜːts/"], ["shoes", "đôi giày", "👟", "/ʃuːz/"], ["shorts", "quần đùi", "🩳", "/ʃɔːts/"], ["shop", "cửa hàng", "🛍️", "/ʃɒp/"]], "sent": "Where are the shoes? - They're over there."}, {"u": 16, "en": "At the campsite", "vi": "Ở khu cắm trại", "words": [["tent", "cái lều", "⛺", "/tent/"], ["teapot", "ấm trà", "🫖", "/ˈtiː.pɒt/"], ["blanket", "cái chăn", "🛏️", "/ˈblæŋ.kɪt/"], ["camp", "cắm trại", "🏕️", "/kæmp/"]], "sent": "Is the tent near the tree? - Yes, it is."}], "3": [{"u": 1, "en": "Hello", "vi": "Xin chào", "words": [["hello", "xin chào", "👋", "/həˈləʊ/"], ["fine", "khỏe", "😊", "/faɪn/"], ["thank you", "cảm ơn", "🙏", "/ˈθæŋk juː/"], ["goodbye", "tạm biệt", "🙋", "/ˌɡʊdˈbaɪ/"]], "sent": "How are you? - Fine, thank you."}, {"u": 2, "en": "Our names", "vi": "Tên của chúng mình", "words": [["name", "tên", "📛", "/neɪm/"], ["what", "cái gì", "❓", "/wɒt/"], ["old", "tuổi", "🎂", "/əʊld/"], ["eight", "8 tuổi", "8️⃣", "/eɪt/"]], "sent": "What's your name? - My name's Nam. How old are you?"}, {"u": 3, "en": "Our friends", "vi": "Bạn bè của chúng mình", "words": [["friend", "người bạn", "🤝", "/frend/"], ["that", "kia là", "👉", "/ðæt/"], ["teacher", "giáo viên", "👩‍🏫", "/ˈtiː.tʃər/"], ["pupil", "học sinh", "🎒", "/ˈpjuː.pəl/"]], "sent": "Is that Bill? - Yes, it is. / No, it isn't."}, {"u": 4, "en": "Our bodies", "vi": "Cơ thể của chúng mình", "words": [["ear", "cái tai", "👂", "/ɪər/"], ["eye", "con mắt", "👁️", "/aɪ/"], ["mouth", "cái miệng", "👄", "/maʊθ/"], ["nose", "cái mũi", "👃", "/nəʊz/"]], "sent": "What's this? - It's a nose. Touch your ears!"}, {"u": 5, "en": "My hobbies", "vi": "Sở thích của mình", "words": [["singing", "ca hát", "🎤", "/ˈsɪŋ.ɪŋ/"], ["drawing", "vẽ tranh", "🎨", "/ˈdrɔː.ɪŋ/"], ["swimming", "bơi lội", "🏊", "/ˈswɪm.ɪŋ/"], ["cooking", "nấu ăn", "🍳", "/ˈkʊk.ɪŋ/"]], "sent": "What's your hobby? - I like swimming."}, {"u": 6, "en": "Our school", "vi": "Ngôi trường của chúng mình", "words": [["school", "ngôi trường", "🏫", "/skuːl/"], ["classroom", "phòng học", "🧑‍🏫", "/ˈklɑːs.ruːm/"], ["library", "thư viện", "📚", "/ˈlaɪ.brər.i/"], ["playground", "sân chơi", "🛝", "/ˈpleɪ.ɡraʊnd/"]], "sent": "Is this our school? - Yes, it is. Let's go to the library."}, {"u": 7, "en": "Classroom instructions", "vi": "Hiệu lệnh trong lớp", "words": [["open", "mở ra", "📖", "/ˈəʊ.pən/"], ["close", "đóng lại", "📕", "/kləʊz/"], ["stand up", "đứng lên", "🧍", "/stænd ʌp/"], ["sit down", "ngồi xuống", "🪑", "/sɪt daʊn/"]], "sent": "May I come in? - Yes, you can. Open your book, please!"}, {"u": 8, "en": "My school things", "vi": "Đồ dùng học tập", "words": [["ruler", "cái thước", "📏", "/ˈruː.lər/"], ["rubber", "cục tẩy", "🧽", "/ˈrʌb.ər/"], ["pencil case", "hộp bút", "✏️", "/ˈpen.səl keɪs/"], ["notebook", "quyển vở", "📓", "/ˈnəʊt.bʊk/"]], "sent": "I have a ruler. Do you have a rubber? - Yes, I do."}, {"u": 9, "en": "Colours", "vi": "Màu sắc", "words": [["blue", "xanh dương", "🔵", "/bluː/"], ["brown", "màu nâu", "🟤", "/braʊn/"], ["green", "xanh lá", "🟢", "/ɡriːn/"], ["yellow", "màu vàng", "🟡", "/ˈjel.əʊ/"]], "sent": "What colour is it? - It's blue. What colour are they?"}, {"u": 10, "en": "Break time activities", "vi": "Hoạt động giờ ra chơi", "words": [["chess", "cờ vua", "♟️", "/tʃes/"], ["football", "bóng đá", "⚽", "/ˈfʊt.bɔːl/"], ["badminton", "cầu lông", "🏸", "/ˈbæd.mɪn.tən/"], ["table tennis", "bóng bàn", "🏓", "/ˈteɪ.bəl ten.ɪs/"]], "sent": "I play chess at break time. What do you do at break time?"}, {"u": 11, "en": "My family", "vi": "Gia đình của mình", "words": [["father", "bố", "👨", "/ˈfɑː.ðər/"], ["mother", "mẹ", "👩", "/ˈmʌð.ər/"], ["brother", "anh/em trai", "👦", "/ˈbrʌð.ər/"], ["sister", "chị/em gái", "👧", "/ˈsɪs.tər/"]], "sent": "Who's this? - It's my brother. How old is he?"}, {"u": 12, "en": "Jobs", "vi": "Nghề nghiệp", "words": [["doctor", "bác sĩ", "👨‍⚕️", "/ˈdɒk.tər/"], ["driver", "tài xế", "🚕", "/ˈdraɪ.vər/"], ["worker", "công nhân", "👷", "/ˈwɜː.kər/"], ["nurse", "y tá", "👩‍⚕️", "/nɜːs/"]], "sent": "What's his job? - He's a doctor. Is she a nurse?"}, {"u": 13, "en": "My house", "vi": "Ngôi nhà của mình", "words": [["living room", "phòng khách", "🛋️", "/ˈlɪv.ɪŋ ruːm/"], ["bedroom", "phòng ngủ", "🛏️", "/ˈbed.ruːm/"], ["kitchen", "nhà bếp", "🍳", "/ˈkɪtʃ.ɪn/"], ["bathroom", "phòng tắm", "🛁", "/ˈbɑːθ.ruːm/"]], "sent": "Where's the living room? - It's here."}, {"u": 14, "en": "My bedroom", "vi": "Phòng ngủ của mình", "words": [["bed", "cái giường", "🛏️", "/bed/"], ["lamp", "đèn ngủ", "🛋️", "/læmp/"], ["chair", "cái ghế", "🪑", "/tʃeər/"], ["big", "to lớn", "🐘", "/bɪɡ/"]], "sent": "There's a bed in the room. The chairs are new."}, {"u": 15, "en": "At the dining table", "vi": "Ở bàn ăn", "words": [["beans", "đậu", "🫛", "/biːnz/"], ["bread", "bánh mì", "🍞", "/bred/"], ["meat", "thịt", "🥩", "/miːt/"], ["rice", "cơm", "🍚", "/raɪs/"]], "sent": "Would you like some beans? - Yes, please. / No, thanks."}, {"u": 16, "en": "My pets", "vi": "Thú cưng của mình", "words": [["bird", "con chim", "🐦", "/bɜːd/"], ["parrot", "con vẹt", "🦜", "/ˈpær.ət/"], ["rabbit", "con thỏ", "🐇", "/ˈræb.ɪt/"], ["goldfish", "cá vàng", "🐠", "/ˈɡəʊld.fɪʃ/"]], "sent": "Do you have any pets? - Yes, I do. How many parrots do you have?"}, {"u": 17, "en": "Our toys", "vi": "Đồ chơi của chúng mình", "words": [["bus", "xe buýt đồ chơi", "🚌", "/bʌs/"], ["plane", "máy bay", "✈️", "/pleɪn/"], ["ship", "tàu thủy", "🚢", "/ʃɪp/"], ["train", "tàu hỏa", "🚂", "/treɪn/"]], "sent": "He has two planes. She has three ships."}, {"u": 18, "en": "Playing and doing", "vi": "Vui chơi và làm việc", "words": [["writing", "đang viết", "✍️", "/ˈraɪ.tɪŋ/"], ["dancing", "đang nhảy múa", "💃", "/ˈdɑːn.sɪŋ/"], ["reading", "đang đọc sách", "📖", "/ˈriː.dɪŋ/"], ["listening", "đang nghe nhạc", "🎧", "/ˈlɪs.ən.ɪŋ/"]], "sent": "What are you doing? - I'm reading a book."}, {"u": 19, "en": "Outdoor activities", "vi": "Hoạt động ngoài trời", "words": [["cycling", "đạp xe", "🚴", "/ˈsaɪ.klɪŋ/"], ["skating", "trượt patin", "🛼", "/ˈskeɪ.tɪŋ/"], ["flying a kite", "thả diều", "🪁", "/ˈflaɪ.ɪŋ ə kaɪt/"], ["skipping", "nhảy dây", "🪢", "/ˈskɪp.ɪŋ/"]], "sent": "What's he doing? - He's cycling in the park."}, {"u": 20, "en": "At the zoo", "vi": "Ở sở thú", "words": [["elephant", "con voi", "🐘", "/ˈel.ɪ.fənt/"], ["monkey", "con khỉ", "🐒", "/ˈmʌŋ.ki/"], ["peacock", "con công", "🦚", "/ˈpiː.kɒk/"], ["climbing", "đang trèo cây", "🧗", "/ˈklaɪ.mɪŋ/"]], "sent": "What can you see? - I can see an elephant. What is the monkey doing?"}], "4": [{"u": 1, "en": "My friends", "vi": "Bạn bè của tôi", "words": [["vietnam", "Việt Nam", "🇻🇳", "/ˌvjetˈnæm/"], ["britain", "nước Anh", "🇬🇧", "/ˈbrɪt.ən/"], ["japan", "Nhật Bản", "🇯🇵", "/dʒəˈpæn/"], ["america", "nước Mỹ", "🇺🇸", "/əˈmer.ɪ.kə/"]], "sent": "Where are you from? - I'm from Viet Nam. Where's she from?"}, {"u": 2, "en": "Time and daily routines", "vi": "Thời gian và sinh hoạt", "words": [["get up", "thức dậy", "⏰", "/ɡet ʌp/"], ["have breakfast", "ăn sáng", "🥐", "/hæv ˈbrek.fəst/"], ["go to school", "đi học", "🎒", "/ɡəʊ tuː skuːl/"], ["go to bed", "đi ngủ", "🛌", "/ɡəʊ tuː bed/"]], "sent": "What time is it? - It's six thirty. What time do you get up?"}, {"u": 3, "en": "My week", "vi": "Tuần của tôi", "words": [["monday", "Thứ Hai", "📅", "/ˈmʌn.deɪ/"], ["wednesday", "Thứ Tư", "📅", "/ˈwenz.deɪ/"], ["friday", "Thứ Sáu", "📅", "/ˈfraɪ.deɪ/"], ["sunday", "Chủ Nhật", "🌞", "/ˈsʌn.deɪ/"]], "sent": "What day is it today? - It's Monday. What do you do on Sundays?"}, {"u": 4, "en": "My birthday party", "vi": "Tiệc sinh nhật của tôi", "words": [["january", "Tháng Giêng", "❄️", "/ˈdʒæn.ju.ə.ri/"], ["march", "Tháng Ba", "🌸", "/mɑːtʃ/"], ["may", "Tháng Năm", "☀️", "/meɪ/"], ["august", "Tháng Tám", "🌻", "/ˈɔː.ɡəst/"]], "sent": "When's your birthday? - It's in May. What do you want to eat?"}, {"u": 5, "en": "Things we can do", "vi": "Những việc chúng ta có thể làm", "words": [["ride a bike", "đạp xe", "🚲", "/raɪd ə baɪk/"], ["ride a horse", "cưỡi ngựa", "🐎", "/raɪd ə hɔːs/"], ["play the piano", "chơi đàn piano", "🎹", "/pleɪ ðə piˈæn.əʊ/"], ["roller skate", "trượt patin", "🛼", "/ˈrəʊ.lər skeɪt/"]], "sent": "Can you ride a bike? - Yes, I can. Can she play the piano?"}, {"u": 6, "en": "Our school facilities", "vi": "Cơ sở vật chất trường học", "words": [["computer room", "phòng tin học", "💻", "/kəmˈpjuː.tər ruːm/"], ["music room", "phòng âm nhạc", "🎵", "/ˈmjuː.zɪk ruːm/"], ["buildings", "các tòa nhà", "🏢", "/ˈbɪl.dɪŋz/"], ["mountains", "núi non", "⛰️", "/ˈmaʊn.tɪnz/"]], "sent": "Where's your school? - It's in the mountains. How many buildings are there?"}, {"u": 7, "en": "Our timetables", "vi": "Thời khóa biểu của chúng tôi", "words": [["vietnamese", "Tiếng Việt", "🇻🇳", "/ˌvjet.nəˈmiːz/"], ["english", "Tiếng Anh", "🇬🇧", "/ˈɪŋ.ɡlɪʃ/"], ["maths", "Toán học", "➗", "/mæθs/"], ["science", "Khoa học", "🔬", "/ˈsaɪ.əns/"]], "sent": "What subjects do you have today? - I have Vietnamese and Maths."}, {"u": 8, "en": "My favourite subjects", "vi": "Môn học yêu thích", "words": [["art", "Mỹ thuật", "🎨", "/ɑːt/"], ["music", "Âm nhạc", "🎼", "/ˈmjuː.zɪk/"], ["pe", "Thể dục", "🏃", "/ˌpiːˈiː/"], ["it", "Tin học", "🖥️", "/ˌaɪˈtiː/"]], "sent": "What's your favourite subject? - It's Art. Why do you like Music?"}, {"u": 9, "en": "Our sports day", "vi": "Ngày hội thể thao", "words": [["sports day", "ngày hội thể thao", "🏅", "/spɔːts deɪ/"], ["september", "Tháng Chín", "🍂", "/sepˈtem.bər/"], ["october", "Tháng Mười", "🎃", "/ɒkˈtəʊ.bər/"], ["november", "Tháng Mười Một", "🍁", "/nəʊˈvem.bər/"]], "sent": "Is your sports day in November? - Yes, it is."}, {"u": 10, "en": "Our summer holidays", "vi": "Kỳ nghỉ hè của chúng tôi", "words": [["beach", "bãi biển", "🏖️", "/biːtʃ/"], ["campsite", "khu cắm trại", "⛺", "/ˈkæmp.saɪt/"], ["countryside", "miền quê", "🌾", "/ˈkʌn.tri.saɪd/"], ["london", "thủ đô Luân Đôn", "🎡", "/ˈlʌn.dən/"]], "sent": "Were you on the beach last weekend? - Yes, I was."}, {"u": 11, "en": "My home", "vi": "Nhà của tôi", "words": [["street", "đường phố", "🛣️", "/striːt/"], ["road", "con đường", "🛤️", "/rəʊd/"], ["busy", "nhộn nhịp", "🚦", "/ˈbɪz.i/"], ["quiet", "yên tĩnh", "🌿", "/ˈkwaɪ.ət/"]], "sent": "Where do you live? - I live in Quang Trung Street. What's the street like?"}, {"u": 12, "en": "Jobs", "vi": "Nghề nghiệp", "words": [["farmer", "nông dân", "👨‍🌾", "/ˈfɑː.mər/"], ["policeman", "cảnh sát", "👮", "/pəˈliːs.mən/"], ["office worker", "nhân viên văn phòng", "💼", "/ˈɒf.ɪs wɜː.kər/"], ["factory", "nhà máy", "🏭", "/ˈfæk.tər.i/"]], "sent": "What does he do? - He's a farmer. Where does he work? - On a farm."}, {"u": 13, "en": "Appearance", "vi": "Ngoại hình", "words": [["tall", "cao", "🦒", "/tɔːl/"], ["short", "thấp", "🐧", "/ʃɔːt/"], ["slim", "mảnh mai", "💃", "/slɪm/"], ["long hair", "tóc dài", "👩", "/lɒŋ heər/"]], "sent": "What does she look like? - She's tall and slim. She has long hair."}, {"u": 14, "en": "Daily activities", "vi": "Hoạt động hằng ngày", "words": [["watch tv", "xem tivi", "📺", "/wɒtʃ ˌtiːˈviː/"], ["read books", "đọc sách", "📚", "/riːd bʊks/"], ["clean the floor", "lau nhà", "🧹", "/kliːn ðə flɔːr/"], ["wash the clothes", "giặt quần áo", "🧺", "/wɒʃ ðə kləʊðz/"]], "sent": "When do you watch TV? - I watch TV in the evening."}, {"u": 15, "en": "My family's weekends", "vi": "Cuối tuần của gia đình", "words": [["cinema", "rạp chiếu phim", "🎬", "/ˈsɪn.ə.mə/"], ["shopping centre", "trung tâm mua sắm", "🏬", "/ˈʃɒp.ɪŋ sen.tər/"], ["sports centre", "trung tâm thể thao", "🏟️", "/spɔːts sen.tər/"], ["swimming pool", "hồ bơi", "🏊", "/ˈswɪm.ɪŋ puːl/"]], "sent": "Where does she go on Saturdays? - She goes to the cinema."}, {"u": 16, "en": "Weather", "vi": "Thời tiết", "words": [["sunny", "có nắng", "☀️", "/ˈsʌn.i/"], ["rainy", "có mưa", "🌧️", "/ˈreɪ.ni/"], ["windy", "có gió", "💨", "/ˈwɪn.di/"], ["cloudy", "nhiều mây", "☁️", "/ˈklaʊ.di/"]], "sent": "What was the weather like yesterday? - It was sunny. Do you want to go to the bakery?"}, {"u": 17, "en": "In the city", "vi": "Trong thành phố", "words": [["turn left", "rẽ trái", "⬅️", "/tɜːn left/"], ["turn right", "rẽ phải", "➡️", "/tɜːn raɪt/"], ["go straight", "đi thẳng", "⬆️", "/ɡəʊ streɪt/"], ["stop", "dừng lại", "🛑", "/stɒp/"]], "sent": "How can I get to the bookshop? - Go straight and turn left."}, {"u": 18, "en": "At the shopping centre", "vi": "Ở trung tâm mua sắm", "words": [["skirt", "chân váy", "👗", "/skɜːt/"], ["t-shirt", "áo phông", "👕", "/ˈtiː.ʃɜːt/"], ["behind", "ở phía sau", "🔙", "/bɪˈhaɪnd/"], ["between", "ở giữa", "↔️", "/bɪˈtwiːn/"]], "sent": "Where's the bookshop? - It's behind the bakery. How much is the T-shirt?"}, {"u": 19, "en": "The animal world", "vi": "Thế giới động vật", "words": [["crocodiles", "cá sấu", "🐊", "/ˈkrɒk.ə.daɪlz/"], ["giraffes", "hươu cao cổ", "🦒", "/dʒɪˈrɑːfs/"], ["hippos", "hà mã", "🦛", "/ˈhɪp.əʊz/"], ["lions", "sư tử", "🦁", "/ˈlaɪ.ənz/"]], "sent": "What are these animals? - They're giraffes. Why do you like peacocks?"}, {"u": 20, "en": "At summer camp", "vi": "Ở trại hè", "words": [["building a campfire", "đốt lửa trại", "🔥", "/ˈbɪl.dɪŋ ə ˈkæmp.faɪər/"], ["putting up a tent", "dựng lều", "⛺", "/ˈpʊt.ɪŋ ʌp ə tent/"], ["telling a story", "kể chuyện", "📖", "/ˈtel.ɪŋ ə ˈstɔː.ri/"], ["taking a photo", "chụp ảnh", "📸", "/ˈteɪ.kɪŋ ə ˈfəʊ.təʊ/"]], "sent": "What's he doing? - He's putting up a tent."}], "5": [{"u": 1, "en": "All about me!", "vi": "Tất cả về tôi!", "words": [["city", "thành phố", "🏙️", "/ˈsɪt.i/"], ["countryside", "nông thôn", "🌾", "/ˈkʌn.tri.saɪd/"], ["dolphin", "cá heo", "🐬", "/ˈdɒl.fɪn/"], ["pink", "màu hồng", "🩷", "/pɪŋk/"]], "sent": "Can you tell me about yourself? - I'm in Class 5A. I live in the city."}, {"u": 2, "en": "Our homes", "vi": "Ngôi nhà của chúng ta", "words": [["flat", "căn hộ", "🏢", "/flæt/"], ["house", "ngôi nhà", "🏠", "/haʊs/"], ["tower", "tòa tháp", "🗼", "/ˈtaʊ.ər/"], ["address", "địa chỉ", "📍", "/əˈdres/"]], "sent": "Do you live in this building? - Yes, I do. What's your address?"}, {"u": 3, "en": "My foreign friends", "vi": "Những người bạn nước ngoài", "words": [["australian", "người Úc", "🇦🇺", "/ɒsˈtreɪ.li.ən/"], ["malaysian", "người Malaysia", "🇲🇾", "/məˈleɪ.ʒən/"], ["active", "năng động", "⚡", "/ˈæk.tɪv/"], ["friendly", "thân thiện", "🤗", "/ˈfrend.li/"]], "sent": "What nationality is he? - He's Australian. What's he like? - He's friendly."}, {"u": 4, "en": "Our free-time activities", "vi": "Hoạt động lúc rảnh rỗi", "words": [["go for a walk", "đi dạo", "🚶", "/ɡəʊ fɔːr ə wɔːk/"], ["play the violin", "chơi vĩ cầm", "🎻", "/pleɪ ðə ˌvaɪəˈlɪn/"], ["surf the internet", "lướt mạng", "🌐", "/sɜːf ði ˈɪn.tə.net/"], ["water the flowers", "tưới hoa", "🌻", "/ˈwɔː.tər ðə ˈflaʊ.ərz/"]], "sent": "What do you like doing in your free time? - I like watering the flowers."}, {"u": 5, "en": "My future job", "vi": "Nghề nghiệp tương lai", "words": [["firefighter", "lính cứu hỏa", "🧑‍🚒", "/ˈfaɪəˌfaɪ.tər/"], ["gardener", "người làm vườn", "🧑‍🌾", "/ˈɡɑː.dən.ər/"], ["reporter", "phóng viên", "🎙️", "/rɪˈpɔː.tər/"], ["writer", "nhà văn", "✍️", "/ˈraɪ.tər/"]], "sent": "What would you like to be in the future? - I'd like to be a firefighter."}, {"u": 6, "en": "Our school rooms", "vi": "Các phòng ở trường", "words": [["first floor", "tầng 1", "1️⃣", "/fɜːst flɔːr/"], ["second floor", "tầng 2", "2️⃣", "/ˈsek.ənd flɔːr/"], ["go upstairs", "đi lên lầu", "🆙", "/ɡəʊ ˌʌpˈsteəz/"], ["go along", "đi dọc theo", "➡️", "/ɡəʊ əˈlɒŋ/"]], "sent": "Where's the art room? - It's on the second floor. Could you tell me the way?"}, {"u": 7, "en": "Our favourite school activities", "vi": "Hoạt động trường học yêu thích", "words": [["do projects", "làm dự án", "📊", "/duː ˈprɒdʒ.ekts/"], ["read books", "đọc sách", "📚", "/riːd bʊks/"], ["solve maths problems", "giải toán", "🧮", "/sɒlv mæθs ˈprɒb.ləmz/"], ["useful", "hữu ích", "💡", "/ˈjuːs.fəl/"]], "sent": "What school activity does he like? - He likes solving maths problems."}, {"u": 8, "en": "In our classroom", "vi": "Trong lớp học của chúng ta", "words": [["crayon", "bút sáp màu", "🖍️", "/ˈkreɪ.ɒn/"], ["glue stick", "hồ dán", "🧴", "/ˈɡluː stɪk/"], ["pencil sharpener", "gọt bút chì", "🔪", "/ˈpen.səl ˌʃɑː.pən.ər/"], ["set square", "thước ê-ke", "📐", "/set skweər/"]], "sent": "Where are the crayons? - They're on the table. Whose glue stick is this?"}, {"u": 9, "en": "Our outdoor activities", "vi": "Hoạt động ngoài trời", "words": [["aquarium", "thủy cung", "🐠", "/əˈkweə.ri.əm/"], ["campsite", "khu cắm trại", "⛺", "/ˈkæmp.saɪt/"], ["funfair", "hội chợ vui chơi", "🎡", "/ˈfʌn.feər/"], ["theatre", "nhà hát", "🎭", "/ˈθɪə.tər/"]], "sent": "Were you at the theatre yesterday? - Yes, we were. We listened to music."}, {"u": 10, "en": "Our school trip", "vi": "Chuyến dã ngoại của trường", "words": [["ba na hills", "Bà Nà Hills", "🚠", "/bɑː nɑː hɪlz/"], ["bai dinh pagoda", "Chùa Bái Đính", "🛕", "/baɪ dɪŋ pəˈɡəʊ.də/"], ["hoan kiem lake", "Hồ Hoàn Kiếm", "🐢", "/hwɑːn kiːm leɪk/"], ["plant trees", "trồng cây", "🌱", "/plɑːnt triːz/"]], "sent": "Did they go to Ba Na Hills? - Yes, they did. What did they do there?"}, {"u": 11, "en": "Family time", "vi": "Thời gian bên gia đình", "words": [["buy souvenirs", "mua quà lưu niệm", "🎁", "/baɪ ˌsuː.vənˈɪəz/"], ["collect seashells", "nhặt vỏ sò", "🐚", "/kəˈlekt ˈsiː.ʃelz/"], ["eat seafood", "ăn hải sản", "🦞", "/iːt ˈsiː.fuːd/"], ["take a boat trip", "đi thuyền", "🚤", "/teɪk ə bəʊt trɪp/"]], "sent": "Did you swim? - Yes, I did. What did your family do in Ha Long Bay?"}, {"u": 12, "en": "Our Tet holiday", "vi": "Kỳ nghỉ Tết của chúng ta", "words": [["banh chung", "bánh chưng", "🟩", "/bæŋ tʃʊŋ/"], ["decorate the house", "trang trí nhà", "🏮", "/ˈdek.ə.reɪt ðə haʊs/"], ["fireworks", "pháo hoa", "🎆", "/ˈfaɪə.wɜːks/"], ["flower festival", "lễ hội hoa", "🌺", "/ˈflaʊ.ər ˈfes.tɪ.vəl/"]], "sent": "Will you make banh chung for Tet? - Yes, I will. Where will you go at Tet?"}, {"u": 13, "en": "Our special days", "vi": "Những ngày đặc biệt", "words": [["children's day", "Tết Thiếu Nhi", "🎈", "/ˈtʃɪl.drənz deɪ/"], ["teachers' day", "Ngày Nhà Giáo", "💐", "/ˈtiː.tʃəz deɪ/"], ["mid-autumn festival", "Tết Trung Thu", "🏮", "/ˌmɪdˈɔː.təm ˈfes.tɪ.vəl/"], ["apple juice", "nước ép táo", "🧃", "/ˈæp.l dʒuːs/"]], "sent": "What will you do on Children's Day? - We'll dance and sing."}, {"u": 14, "en": "Staying healthy", "vi": "Giữ gìn sức khỏe", "words": [["do morning exercise", "tập thể dục sáng", "🤸", "/duː ˈmɔː.nɪŋ ˈek.sə.saɪz/"], ["eat healthy food", "ăn thực phẩm lành mạnh", "🥗", "/iːt ˈhel.θi fuːd/"], ["drink fresh juice", "uống nước ép tươi", "🥤", "/drɪŋk freʃ dʒuːs/"], ["play sports", "chơi thể thao", "🏀", "/pleɪ spɔːts/"]], "sent": "How does he stay healthy? - He does morning exercise every day."}, {"u": 15, "en": "Our health", "vi": "Sức khỏe của chúng ta", "words": [["headache", "đau đầu", "🤕", "/ˈhed.eɪk/"], ["sore throat", "đau họng", "😷", "/ˌsɔː ˈθrəʊt/"], ["stomach ache", "đau bụng", "🤢", "/ˈstʌm.ək eɪk/"], ["toothache", "đau răng", "🦷", "/ˈtuːθ.eɪk/"]], "sent": "What's the matter? - I have a toothache. You should go to the dentist."}, {"u": 16, "en": "Seasons and the weather", "vi": "Các mùa và thời tiết", "words": [["spring", "mùa xuân", "🌸", "/sprɪŋ/"], ["summer", "mùa hè", "☀️", "/ˈsʌm.ər/"], ["autumn", "mùa thu", "🍂", "/ˈɔː.təm/"], ["winter", "mùa đông", "❄️", "/ˈwɪn.tər/"]], "sent": "How's the weather in Ha Noi in winter? - It's cold and dry."}, {"u": 17, "en": "Stories for children", "vi": "Truyện thiếu nhi", "words": [["ant", "con kiến", "🐜", "/ænt/"], ["grasshopper", "châu chấu", "🦗", "/ˈɡrɑːsˌhɒp.ər/"], ["tortoise", "con rùa", "🐢", "/ˈtɔː.təs/"], ["hare", "thỏ rừng", "🐇", "/heər/"]], "sent": "Who are the main characters in the story? - They're the tortoise and the hare."}, {"u": 18, "en": "Means of transport", "vi": "Phương tiện giao thông", "words": [["dragon bridge", "Cầu Rồng", "🌉", "/ˈdræɡ.ən brɪdʒ/"], ["ho chi minh city museum", "Bảo tàng TP.HCM", "🏛️", "/mjuːˈziː.əm/"], ["by bus", "bằng xe buýt", "🚌", "/baɪ bʌs/"], ["on foot", "đi bộ", "🚶", "/ɒn fʊt/"]], "sent": "Where do you want to visit? - I want to visit Dragon Bridge. How can I get there?"}, {"u": 19, "en": "Places of interest", "vi": "Danh lam thắng cảnh", "words": [["ban gioc waterfall", "Thác Bản Giốc", "💦", "/ˈwɔː.tə.fɔːl/"], ["hoi an old town", "Phố cổ Hội An", "🏮", "/əʊld taʊn/"], ["peaceful", "yên bình", "🕊️", "/ˈpiːs.fəl/"], ["exciting", "thú vị", "🤩", "/ɪkˈsaɪ.tɪŋ/"]], "sent": "What do you think of Hoi An Old Town? - I think it's peaceful."}, {"u": 20, "en": "Our summer holidays", "vi": "Kỳ nghỉ hè của chúng ta", "words": [["dam sen aquarium", "Thủy cung Đầm Sen", "🐠", "/əˈkweə.ri.əm/"], ["huong river", "Sông Hương", "🚣", "/ˈrɪv.ər/"], ["phong nha cave", "Động Phong Nha", "🦇", "/keɪv/"], ["phu quoc island", "Đảo Phú Quốc", "🏝️", "/ˈaɪ.lənd/"]], "sent": "Where are you going to visit this summer? - I'm going to visit Phu Quoc Island."}]};
+
+
+
+
+
+// ==================== FULL SUPPLEMENTARY PRIMARY DICTIONARY (GRADES 1-5) ====================
+const EXTRA_VOCAB = [
+  // Numbers & Counting
+  ["one","số 1","1️⃣","/wʌn/","Số đếm"],["two","số 2","2️⃣","/tuː/","Số đếm"],["three","số 3","3️⃣","/θriː/","Số đếm"],
+  ["four","số 4","4️⃣","/fɔːr/","Số đếm"],["five","số 5","5️⃣","/faɪv/","Số đếm"],["six","số 6","6️⃣","/sɪks/","Số đếm"],
+  ["seven","số 7","7️⃣","/ˈsev.ən/","Số đếm"],["nine","số 9","9️⃣","/naɪn/","Số đếm"],["ten","số 10","🔟","/ten/","Số đếm"],
+  ["thirty","số 30","3️⃣0️⃣","/ˈθɜː.ti/","Số đếm"],["forty","số 40","4️⃣0️⃣","/ˈfɔː.ti/","Số đếm"],["fifty","số 50","5️⃣0️⃣","/ˈfɪf.ti/","Số đếm"],
+  ["hundred","một trăm","💯","/ˈhʌn.drəd/","Số đếm"],
+  // Colors & Shapes
+  ["orange","màu cam","🟧","/ˈɒr.ɪndʒ/","Màu sắc"],["pink","màu hồng","🩷","/pɪŋk/","Màu sắc"],["purple","màu tím","🟪","/ˈpɜː.pəl/","Màu sắc"],
+  ["black","màu đen","⬛","/blæk/","Màu sắc"],["white","màu trắng","⬜","/waɪt/","Màu sắc"],["grey","màu xám","🩶","/ɡreɪ/","Màu sắc"],
+  ["circle","hình tròn","⭕","/ˈsɜː.kəl/","Hình khối"],["triangle","hình tam giác","🔺","/ˈtraɪ.æŋ.ɡəl/","Hình khối"],["rectangle","hình chữ nhật","▬","/ˈrek.tæŋ.ɡəl/","Hình khối"],
+  // Animals & Nature
+  ["bear","con gấu","🐻","/beər/","Động vật"],["bee","con ong","🐝","/biː/","Động vật"],["butterfly","con bướm","🦋","/ˈbʌt.ə.flaɪ/","Động vật"],
+  ["cow","con bò sữa","🐄","/kaʊ/","Động vật"],["dolphin","cá heo","🐬","/ˈdɒl.fɪn/","Động vật"],["frog","con ếch","🐸","/frɒɡ/","Động vật"],
+  ["panda","gấu trúc","🐼","/ˈpæn.də/","Động vật"],["penguin","chim cánh cụt","🐧","/ˈpeŋ.ɡwɪn/","Động vật"],["pig","con lợn","🐷","/pɪɡ/","Động vật"],
+  ["shark","cá mập","🦈","/ʃɑːk/","Động vật"],["sheep","con cừu","🐑","/ʃiːp/","Động vật"],["snake","con rắn","🐍","/sneɪk/","Động vật"],
+  ["spider","con nhện","🕷️","/ˈspaɪ.dər/","Động vật"],["whale","cá voi","🐋","/weɪl/","Động vật"],["flower","bông hoa","🌸","/ˈflaʊ.ər/","Thiên nhiên"],
+  ["forest","khu rừng","🌲","/ˈfɒr.ɪst/","Thiên nhiên"],["island","hòn đảo","🏝️","/ˈaɪ.lənd/","Thiên nhiên"],["moon","mặt trăng","🌙","/muːn/","Thiên nhiên"],
+  ["star","ngôi sao","⭐","/stɑːr/","Thiên nhiên"],["tree","cây xanh","🌳","/triː/","Thiên nhiên"],
+  // Food & Drinks
+  ["burger","bánh mì kẹp","🍔","/ˈbɜː.ɡər/","Đồ ăn & Uống"],["cheese","phô mai","🧀","/tʃiːz/","Đồ ăn & Uống"],["chocolate","sô-cô-la","🍫","/ˈtʃɒk.lət/","Đồ ăn & Uống"],
+  ["coffee","cà phê","☕","/ˈkɒf.i/","Đồ ăn & Uống"],["egg","quả trứng","🥚","/eɡ/","Đồ ăn & Uống"],["ice cream","kem lạnh","🍦","/ˌaɪs ˈkriːm/","Đồ ăn & Uống"],
+  ["lemonade","nước chanh","🍋","/ˌlem.əˈneɪd/","Đồ ăn & Uống"],["orange juice","nước cam","🧃","/ˈɒr.ɪndʒ dʒuːs/","Đồ ăn & Uống"],["sandwich","bánh sandwich","🥪","/ˈsæn.wɪdʒ/","Đồ ăn & Uống"],
+  ["soup","món súp","🥣","/suːp/","Đồ ăn & Uống"],["strawberry","quả dâu tây","🍓","/ˈstrɔː.bər.i/","Đồ ăn & Uống"],["tea","trà","🍵","/tiː/","Đồ ăn & Uống"],
+  ["tomato","quả cà chua","🍅","/təˈmɑː.təʊ/","Đồ ăn & Uống"],["watermelon","quả dưa hấu","🍉","/ˈwɔː.təˌmel.ən/","Đồ ăn & Uống"],
+  // Family & People
+  ["baby","em bé","👶","/ˈbeɪ.bi/","Gia đình"],["boy","bé trai","👦","/bɔɪ/","Gia đình"],["children","trẻ em","🧒","/ˈtʃɪl.drən/","Gia đình"],
+  ["cousin","anh/chị/em họ","🧑","/ˈkʌz.ən/","Gia đình"],["grandfather","ông nội/ngoại","👴","/ˈɡræn.fɑː.ðər/","Gia đình"],["grandmother","bà nội/ngoại","👵","/ˈɡræn.mʌð.ər/","Gia đình"],
+  ["man","người đàn ông","👨","/mæn/","Gia đình"],["woman","người phụ nữ","👩","/ˈwʊm.ən/","Gia đình"],
+  // Body & Health
+  ["arm","cánh tay","💪","/ɑːm/","Cơ thể"],["earache","đau tai","👂","/ˈɪə.reɪk/","Sức khỏe"],["fever","bị sốt","🤒","/ˈfiː.vər/","Sức khỏe"],
+  ["finger","ngón tay","☝️","/ˈfɪŋ.ɡər/","Cơ thể"],["leg","cẳng chân","🦵","/leɡ/","Cơ thể"],["shoulder","bờ vai","🤷","/ˈʃəʊl.dər/","Cơ thể"],
+  ["tooth","cái răng","🦷","/tuːθ/","Cơ thể"],
+  // School & Study
+  ["blackboard","bảng đen","⬛","/ˈblæk.bɔːd/","Trường học"],["bookcase","tủ sách","📚","/ˈbʊk.keɪs/","Trường học"],["calculator","máy tính cầm tay","🧮","/ˈkæl.kjə.leɪ.tər/","Trường học"],
+  ["dictionary","từ điển","📕","/ˈdɪk.ʃən.ər.i/","Trường học"],["eraser","cục gôm/tẩy","🧽","/ɪˈreɪ.zər/","Trường học"],["geography","môn Địa lý","🌍","/dʒiˈɒɡ.rə.fi/","Môn học"],
+  ["history","môn Lịch sử","🏛️","/ˈhɪs.tər.i/","Môn học"],["map","bản đồ","🗺️","/mæp/","Trường học"],["school bag","cặp sách","🎒","/ˈskuːl bæɡ/","Trường học"],
+  ["scissors","cái kéo","✂️","/ˈsɪz.əz/","Trường học"],["student","học sinh","🧑‍🎓","/ˈstjuː.dənt/","Trường học"],
+  // Home & Clothes
+  ["armchair","ghế bành","🛋️","/ˈɑːm.tʃeər/","Nhà cửa"],["clock","đồng hồ treo tường","🕰️","/klɒk/","Nhà cửa"],["coat","áo khoác","🧥","/kəʊt/","Trang phục"],
+  ["dress","váy liền thân","👗","/dres/","Trang phục"],["fridge","tủ lạnh","🧊","/frɪdʒ/","Nhà cửa"],["glasses","kính mắt","👓","/ˈɡlɑː.sɪz/","Trang phục"],
+  ["jacket","áo khoác ngắn","🧥","/ˈdʒæk.ɪt/","Trang phục"],["jeans","quần bò","👖","/dʒiːnz/","Trang phục"],["mirror","cái gương","🪞","/ˈmɪr.ər/","Nhà cửa"],
+  ["sofa","ghế sô-pha","🛋️","/ˈsəʊ.fə/","Nhà cửa"],["socks","đôi tất","🧦","/sɒks/","Trang phục"],["trousers","quần dài","👖","/ˈtraʊ.zəz/","Trang phục"],
+  // Places, Transport & Time
+  ["airport","sân bay","🛫","/ˈeə.pɔːt/","Địa điểm"],["bakery","tiệm bánh","🥐","/ˈbeɪ.kər.i/","Địa điểm"],["bank","ngân hàng","🏦","/bæŋk/","Địa điểm"],
+  ["bookshop","hiệu sách","🏪","/ˈbʊk.ʃɒp/","Địa điểm"],["hospital","bệnh viện","🏥","/ˈhɒs.pɪ.təl/","Địa điểm"],["hotel","khách sạn","🏨","/həʊˈtel/","Địa điểm"],
+  ["museum","bảo tàng","🏛️","/mjuːˈziː.əm/","Địa điểm"],["post office","bưu điện","🏣","/ˈpəʊst ˌɒf.ɪs/","Địa điểm"],["supermarket","siêu thị","🛒","/ˈsuː.pəˌmɑː.kɪt/","Địa điểm"],
+  ["helicopter","trực thăng","🚁","/ˈhel.ɪˌkɒp.tər/","Phương tiện"],["motorbike","xe máy","🏍️","/ˈməʊ.tə.baɪk/","Phương tiện"],["taxi","xe taxi","🚕","/ˈtæk.si/","Phương tiện"],
+  ["underground","tàu điện ngầm","🚇","/ˌʌn.dəˈɡraʊnd/","Phương tiện"],["morning","buổi sáng","🌅","/ˈmɔː.nɪŋ/","Thời gian"],["afternoon","buổi chiều","🌤️","/ˌɑːf.təˈnuːn/","Thời gian"],
+  ["evening","buổi tối","🌆","/ˈiːv.nɪŋ/","Thời gian"],["yesterday","hôm qua","⏪","/ˈjes.tə.deɪ/","Thời gian"],["tomorrow","ngày mai","⏩","/təˈmɒr.əʊ/","Thời gian"],
+  // Verbs & Adjectives
+  ["beautiful","xinh đẹp","✨","/ˈbjuː.tɪ.fəl/","Tính từ"],["clever","thông minh","🧠","/ˈklev.ər/","Tính từ"],["delicious","ngon miệng","😋","/dɪˈlɪʃ.əs/","Tính từ"],
+  ["happy","vui vẻ","😄","/ˈhæp.i/","Tính từ"],["hungry","đói bụng","🤤","/ˈhʌŋ.ɡri/","Tính từ"],["thirsty","khát nước","🥤","/ˈθɜː.sti/","Tính từ"],
+  ["tired","mệt mỏi","😴","/taɪəd/","Tính từ"],["climb","leo trèo","🧗","/klaɪm/","Động từ"],["cook","nấu ăn","🍳","/kʊk/","Động từ"],
+  ["dance","nhảy múa","💃","/dɑːns/","Động từ"],["fly","bay","🕊️","/flaɪ/","Động từ"],["jump","nhảy lên","🦘","/dʒʌmp/","Động từ"],
+  ["listen","lắng nghe","👂","/ˈlɪs.ən/","Động từ"],["paint","tô màu/vẽ","🖌️","/peɪnt/","Động từ"],["sing","ca hát","🎤","/sɪŋ/","Động từ"],
+  ["swim","bơi lội","🏊","/swɪm/","Động từ"],["write","viết bài","✍️","/raɪt/","Động từ"]
+];
+
+let curGrade = 1;
+let curMode = 'units';
+let curUnitIdx = 0;
+let fcIndex = 0;
+let stars = parseInt(store.get('ekp_stars') || '0', 10) || 0;
+let hardWords = JSON.parse(store.get('ekp_hard_words') || '[]');
+let unitScores = JSON.parse(store.get('ekp_unit_scores') || '{}');
+let finalScores = JSON.parse(store.get('ekp_final_scores') || '{}');
+
+// Interactive Unit Practice State
+let pracTab = 'quiz'; // 'quiz' | 'match' | 'scramble' | 'listen'
+let pracState = null;
+
+// Dictionary filter state
+let dictGradeFilter = 'ALL';
+let dictPageLimit = 80;
+
+// Active Exam State
+let activeExam = null;
+
+function saveProgress(){
+  store.set('ekp_stars', String(stars));
+  store.set('ekp_hard_words', JSON.stringify(hardWords));
+  store.set('ekp_unit_scores', JSON.stringify(unitScores));
+  store.set('ekp_final_scores', JSON.stringify(finalScores));
+  updateStats();
+}
+
+function addStars(n){
+  stars += n;
+  saveProgress();
+}
+
+function toggleHardWord(en){
+  const i = hardWords.indexOf(en);
+  if(i >= 0) hardWords.splice(i,1); else hardWords.push(en);
+  saveProgress();
+}
+
+function updateStats(){
+  document.getElementById('starCount').textContent = `⭐ ${stars}`;
+  document.getElementById('reviewCount').textContent = `📌 ${hardWords.length}`;
+  const totalU = CURRICULUM[curGrade].length;
+  let passed = 0;
+  CURRICULUM[curGrade].forEach(u => {
+    if((unitScores[`G${curGrade}-U${u.u}`] || 0) >= 70) passed++;
+  });
+  document.getElementById('passedUnitCount').textContent = `✅ ${passed}/${totalU}`;
+  const fScore = finalScores[`G${curGrade}`];
+  document.getElementById('finalBestScore').textContent = fScore !== undefined ? `🏅 ${fScore}/100` : '🏅 Chưa thi';
+}
+
+function jsArg(value){
+ return JSON.stringify(String(value)).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function speak(txt, rate=0.9){
+  const synth=window.speechSynthesis;
+  const voice=synth?.getVoices().find(v=>v.localService && /^en(?:-|$)/i.test(v.lang));
+  const notice=document.getElementById('voiceNotice');
+  if(!voice){notice.hidden=false;return;}
+  notice.hidden=true;
+  synth.cancel();
+  const utterance=new SpeechSynthesisUtterance(txt);utterance.voice=voice;utterance.lang=voice.lang;utterance.rate=rate;
+  synth.speak(utterance);
+}
+function speakSpelling(word){
+  speak(word.toUpperCase().replace(/[^A-Z]/g,'').split('').join(' - ')+' ... '+word,0.78);
+}
+
+function stopExamTimer(){
+  if(activeExam && activeExam.timerId){
+    clearInterval(activeExam.timerId);
+    activeExam.timerId = null;
   }
 }
 
-function speak(text, rate = 0.92) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-US';
-  u.rate = rate;
-  window.speechSynthesis.speak(u);
+function renderGrades(){
+  document.getElementById('gradeTabs').innerHTML = [1,2,3,4,5].map(g =>
+    `<button class="grade-tab ${g===curGrade?'active':''}" onclick="selectGrade(${g})">Lớp ${g} (${CURRICULUM[g].length}U)</button>`
+  ).join('');
 }
 
-// ==================== 4. RENDERING ====================
-function renderGradeBar() {
-  const bar = document.getElementById('gradeBar');
-  bar.innerHTML = [1, 2, 3, 4, 5].map(g => {
-    const count = CURRICULUM[g].length;
-    return `<button class="grade-tab ${g === currentGrade ? 'active' : ''}" onclick="selectGrade(${g})">Lớp ${g} (${count})</button>`;
-  }).join('');
+function selectGrade(g){
+  stopExamTimer();
+  activeExam = null;
+  curGrade = g;
+  curUnitIdx = 0;
+  fcIndex = 0;
+  resetUnitPractice();
+  updateStats();
+  renderGrades();
+  renderView();
 }
 
-function selectGrade(g) {
-  currentGrade = g;
-  selectedUnit = null;
-  renderGradeBar();
-  renderMain();
+function setMode(m){
+  if(m !== 'exam'){ stopExamTimer(); activeExam = null; }
+  curMode = m;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById(`m-${m}`);
+  if(el) el.classList.add('active');
+  renderView();
 }
 
-function switchView(v) {
-  currentView = v;
-  selectedUnit = null;
-  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
-  const pill = document.getElementById(`pill-${v}`);
-  if (pill) pill.classList.add('active');
-  renderMain();
+function getPool(allUnits=false){
+  const arr = [];
+  CURRICULUM[curGrade].forEach((u, idx) => {
+    if(allUnits || isUnlocked(curGrade, idx)){
+      u.words.forEach(w => arr.push({ en:w[0], vi:w[1], emoji:w[2], ipa:w[3], u:u.u, uEn:u.en, sent:u.sent }));
+    }
+  });
+  return arr;
 }
 
-function renderMain() {
-  const root = document.getElementById('mainContent');
-  if (currentView === 'units') {
-    if (selectedUnit) {
-      renderUnitDetail(root, selectedUnit);
+// Build complete deduplicated dictionary across all 5 grades + EXTRA_VOCAB
+function buildFullDictionary(){
+  const map = new Map();
+  [1,2,3,4,5].forEach(g => {
+    CURRICULUM[g].forEach(u => {
+      u.words.forEach(w => {
+        const key = `${w[0].toLowerCase()}|${w[1].toLowerCase()}`;
+        if(!map.has(key)){
+          map.set(key, {
+            en: w[0], vi: w[1], emoji: w[2], ipa: w[3],
+            tag: `Lớp ${g} • Unit ${u.u}`,
+            gradeKey: `G${g}`,
+            example: u.sent
+          });
+        }
+      });
+    });
+  });
+  EXTRA_VOCAB.forEach(w => {
+    const key = `${w[0].toLowerCase()}|${w[1].toLowerCase()}`;
+    if(!map.has(key)){
+      map.set(key, {
+        en: w[0], vi: w[1], emoji: w[2], ipa: w[3],
+        tag: `Mở rộng • ${w[4]}`,
+        gradeKey: 'EXTRA',
+        example: `I know the word "${w[0]}".`
+      });
+    }
+  });
+  return Array.from(map.values()).sort((a,b) => a.en.localeCompare(b.en));
+}
+
+function renderView(){
+  savePlace();
+  const root = document.getElementById('viewRoot');
+  if(curMode === 'family'){renderFamily(root);return;}
+  if(curMode === 'units') renderUnitsAndFlashcard(root);
+  else if(curMode === 'vocab') renderVocabAndRead(root);
+  else if(curMode === 'skills') renderFourSkills(root);
+  else if(curMode === 'exam') renderExamCenter(root);
+  else if(curMode === 'games') renderGames(root);
+  else if(curMode === 'dict') renderDict(root);
+}
+
+// ==================== INTERACTIVE EXERCISES INSIDE EACH UNIT ====================
+function resetUnitPractice(){
+  const uObj = CURRICULUM[curGrade][curUnitIdx] || CURRICULUM[curGrade][0];
+  const words = uObj.words;
+  const globalPool = getPool(true);
+
+  // 1. Quiz items (1 per word in unit)
+  const quizItems = words.map(w => {
+    const dist = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random()-0.5).slice(0,3);
+    const opts = [{ en:w[0], vi:w[1], emoji:w[2] }, ...dist.map(d => ({ en:d.en, vi:d.vi, emoji:d.emoji }))].sort(() => Math.random()-0.5);
+    return { target: w, opts, answered: null };
+  });
+
+  // 2. Match pairs (English <-> Vietnamese)
+  const leftList = words.map((w, i) => ({ id: i, text: `${w[0]} 🔊`, raw: w[0] })).sort(() => Math.random()-0.5);
+  const rightList = words.map((w, i) => ({ id: i, text: `${w[2]} ${w[1]}` })).sort(() => Math.random()-0.5);
+
+  // 3. Sentence scramble (from uObj.sent first sentence)
+  const firstSent = uObj.sent.split('/')[0].trim();
+  const cleanTokens = firstSent.replace(/[.!?]/g,'').split(/\s+/).filter(Boolean);
+  const shuffledTokens = [...cleanTokens].sort(() => Math.random()-0.5);
+
+  // 4. Listen & Pick Emoji/Word
+  const listenTarget = words[Math.floor(Math.random()*words.length)];
+  const listenDist = globalPool.filter(x => x.en !== listenTarget[0]).sort(() => Math.random()-0.5).slice(0,3);
+  const listenOpts = [{ en:listenTarget[0], vi:listenTarget[1], emoji:listenTarget[2] }, ...listenDist].sort(() => Math.random()-0.5);
+
+  pracState = {
+    unitKey: `${curGrade}-${curUnitIdx}`,
+    quizIdx: 0,
+    quizItems,
+    matchLeft: leftList,
+    matchRight: rightList,
+    selLeft: null,
+    selRight: null,
+    matchedIds: [],
+    wrongPair: false,
+    sentTarget: firstSent,
+    sentTokens: cleanTokens,
+    sentPool: shuffledTokens,
+    sentPicked: [],
+    sentDone: false,
+    listenTarget,
+    listenOpts,
+    listenPicked: null
+  };
+}
+
+function ensurePracState(){
+  if(!pracState || pracState.unitKey !== `${curGrade}-${curUnitIdx}`){
+    resetUnitPractice();
+  }
+}
+
+function switchPracTab(t){
+  pracTab = t;
+  ensurePracState();
+  if(t === 'listen') speak(pracState.listenTarget[0]);
+  renderView();
+}
+
+function answerUnitQuiz(enChoice){
+  ensurePracState();
+  const q = pracState.quizItems[pracState.quizIdx];
+  if(q.answered) return;
+  q.answered = enChoice;
+  if(enChoice === q.target[0]){
+    addStars(2);
+    speak('Excellent! ' + q.target[0]);
+  } else {
+    speak('Try again!');
+  }
+  renderView();
+}
+
+function clickMatchLeft(id){
+  ensurePracState();
+  if(pracState.matchedIds.includes(id)) return;
+  const item = pracState.matchLeft.find(x => x.id === id);
+  if(item) speak(item.raw);
+  pracState.selLeft = id;
+  pracState.wrongPair = false;
+  checkMatchPair();
+  renderView();
+}
+
+function clickMatchRight(id){
+  ensurePracState();
+  if(pracState.matchedIds.includes(id)) return;
+  pracState.selRight = id;
+  pracState.wrongPair = false;
+  checkMatchPair();
+  renderView();
+}
+
+function checkMatchPair(){
+  if(pracState.selLeft !== null && pracState.selRight !== null){
+    if(pracState.selLeft === pracState.selRight){
+      pracState.matchedIds.push(pracState.selLeft);
+      pracState.selLeft = null;
+      pracState.selRight = null;
+      addStars(2);
+      if(pracState.matchedIds.length === pracState.matchLeft.length){
+        speak('Wonderful! You matched all words!');
+      }
     } else {
-      const units = CURRICULUM[currentGrade];
-      root.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 style="margin:0;font-size:1.15rem;">📘 Tiếng Anh Lớp ${currentGrade} (${units.length} Units)</h2>
-          <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">Global Success</span>
-        </div>
-        <div class="unit-grid">
-          ${units.map((item, idx) => {
-            const unlocked = isUnitUnlocked(currentGrade, idx);
-            return `
-              <div class="unit-card ${unlocked ? '' : 'locked'}" onclick="openUnit(${idx})">
-                <span class="${unlocked ? 'free-tag' : 'lock-tag'}">${unlocked ? '✓ Đã mở' : '🔒 Khóa'}</span>
-                <div class="unit-num">Unit ${item.u}</div>
-                <div class="unit-title">${item.en}</div>
-                <div class="unit-vi">${item.vi}</div>
-              </div>
-            `;
+      pracState.wrongPair = true;
+      setTimeout(() => {
+        if(pracState){ pracState.selLeft = null; pracState.selRight = null; pracState.wrongPair = false; renderView(); }
+      }, 550);
+    }
+  }
+}
+
+function pickSentToken(poolIdx){
+  ensurePracState();
+  if(pracState.sentDone || pracState.sentPicked.includes(poolIdx)) return;
+  pracState.sentPicked.push(poolIdx);
+  const built = pracState.sentPicked.map(i => pracState.sentPool[i]).join(' ');
+  const expected = pracState.sentTokens.join(' ');
+  if(built === expected){
+    pracState.sentDone = true;
+    addStars(3);
+    speak(pracState.sentTarget);
+  }
+  renderView();
+}
+
+function resetSentScramble(){
+  ensurePracState();
+  pracState.sentPicked = [];
+  pracState.sentDone = false;
+  renderView();
+}
+
+function answerUnitListen(enVal){
+  ensurePracState();
+  pracState.listenPicked = enVal;
+  if(enVal === pracState.listenTarget[0]){
+    addStars(2);
+    speak('Great job! ' + pracState.listenTarget[0]);
+  } else {
+    speak('Listen again!');
+  }
+  renderView();
+}
+
+function renderUnitPracticeHTML(uObj){
+  ensurePracState();
+  const ps = pracState;
+
+  let bodyHTML = '';
+  if(pracTab === 'quiz'){
+    const q = ps.quizItems[ps.quizIdx % ps.quizItems.length];
+    bodyHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:0.78rem;font-weight:800;color:var(--primary);">Câu ${(ps.quizIdx % ps.quizItems.length)+1}/${ps.quizItems.length} • Nhìn hình & Chọn từ tiếng Anh</span>
+        <button class="btn btn-sec btn-sm" onclick="speak(${jsArg(q.target[0])})">🔊 Nghe từ</button>
+      </div>
+      <div style="text-align:center;background:#fff;padding:12px;border-radius:14px;border:1px solid #e2e8f0;">
+        <div style="font-size:2.8rem;">${q.target[2]}</div>
+        <div style="font-weight:800;color:var(--muted);">${q.target[1]}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        ${q.opts.map(o => {
+          let cls = 'opt-btn';
+          if(q.answered){
+            if(o.en === q.target[0]) cls += ' ok';
+            else if(o.en === q.answered) cls += ' no';
+          }
+          return `<button class="${cls}" style="margin:0;text-align:center;" onclick="answerUnitQuiz(${jsArg(o.en)})">${o.en}</button>`;
+        }).join('')}
+      </div>
+      ${q.answered ? `<p role="status">${q.answered === q.target[0] ? "Đúng!" : "Xem lại:"} ${q.target[0]} nghĩa là ${q.target[1]}.</p>` : ""}
+      <div style="margin-top:10px;display:flex;justify-content:space-between;">
+        <button class="btn btn-sec btn-sm" onclick="resetUnitPractice();renderView();">🔄 Làm mới bộ câu</button>
+        <button class="btn btn-pri btn-sm" onclick="pracState.quizIdx=(pracState.quizIdx+1)%pracState.quizItems.length;renderView();">Câu tiếp theo →</button>
+      </div>
+    `;
+  } else if(pracTab === 'match'){
+    const allDone = ps.matchedIds.length === ps.matchLeft.length;
+    bodyHTML = `
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">
+        Chạm 1 từ tiếng Anh ở cột trái và nghĩa tiếng Việt tương ứng ở cột phải (${ps.matchedIds.length}/${ps.matchLeft.length} cặp):
+      </div>
+      <div class="match-cols">
+        <div>
+          ${ps.matchLeft.map(item => {
+            const done = ps.matchedIds.includes(item.id);
+            const sel = ps.selLeft === item.id;
+            const err = sel && ps.wrongPair;
+            return `<button class="match-btn ${done?'done':''} ${sel?'sel':''} ${err?'err':''}" onclick="clickMatchLeft(${item.id})">${item.text}</button>`;
           }).join('')}
         </div>
-      `;
-    }
-  } else if (currentView === 'practice') {
-    renderPractice(root);
-  } else if (currentView === 'game') {
-    renderGame(root);
-  } else if (currentView === 'dict') {
-    renderDict(root);
-  }
-}
-
-function openUnit(idx) {
-  if (!isUnitUnlocked(currentGrade, idx)) {
-    openLicenseModal();
-
-    return;
-  }
-  selectedUnit = CURRICULUM[currentGrade][idx];
-  renderMain();
-}
-
-function renderUnitDetail(root, unit) {
-  root.innerHTML = `
-    <div class="panel">
-      <button class="btn-secondary" onclick="selectedUnit=null;renderMain();">← Quay lại danh sách Unit</button>
-      <h2 style="margin:12px 0 4px;color:var(--primary);">Unit ${unit.u}: ${unit.en}</h2>
-      <div style="color:var(--muted);margin-bottom:14px;">${unit.vi}</div>
-      <div style="background:#eef2ff;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <div style="font-size:0.72rem;font-weight:800;color:var(--primary);">MẪU CÂU TRỌNG TÂM</div>
-          <div style="font-weight:800;font-size:0.98rem;margin-top:2px;">${unit.sent}</div>
+          ${ps.matchRight.map(item => {
+            const done = ps.matchedIds.includes(item.id);
+            const sel = ps.selRight === item.id;
+            const err = sel && ps.wrongPair;
+            return `<button class="match-btn ${done?'done':''} ${sel?'sel':''} ${err?'err':''}" onclick="clickMatchRight(${item.id})">${item.text}</button>`;
+          }).join('')}
         </div>
-        <button class="btn-secondary" style="background:var(--primary);color:white;" onclick="speak(\`${unit.sent.replace(/"/g,'')}\`)">🔊 Nghe</button>
       </div>
-      <h3 style="margin:16px 0 8px;font-size:1rem;">Từ vựng bài học (Chạm để nghe phát âm)</h3>
+      ${allDone ? `<div style="text-align:center;padding:10px;background:#d1fae5;color:#065f46;border-radius:12px;font-weight:800;">🎉 Hoàn thành nối toàn bộ từ vựng Unit ${uObj.u}! <button class="btn btn-ok btn-sm" style="margin-left:8px;" onclick="resetUnitPractice();renderView();">Chơi lại</button></div>` : ''}
+    `;
+  } else if(pracTab === 'scramble'){
+    const builtStr = ps.sentPicked.map(i => ps.sentPool[i]).join(' ');
+    bodyHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:0.8rem;font-weight:800;color:var(--primary);">Sắp xếp các từ thành mẫu câu chuẩn của Unit ${uObj.u}:</span>
+        <button class="btn btn-pri btn-sm" onclick="speak(\`${ps.sentTarget.replace(/"/g,'')}\`)">🔊 Nghe câu mẫu</button>
+      </div>
+      <div style="min-height:46px;background:#fff;border:2px dashed #94a3b8;border-radius:12px;padding:10px;font-weight:900;font-size:1rem;color:${ps.sentDone?'#059669':'#1e1b4b'};margin-bottom:10px;text-align:center;">
+        ${builtStr || '<span style="color:#94a3b8;font-weight:600;">Bấm các từ bên dưới theo đúng thứ tự...</span>'}
+      </div>
+      <div style="text-align:center;">
+        ${ps.sentPool.map((tok, idx) => `
+          <button class="word-tile ${ps.sentPicked.includes(idx)?'used':''}" onclick="pickSentToken(${idx})">${tok}</button>
+        `).join('')}
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:center;gap:8px;">
+        <button class="btn btn-sec btn-sm" onclick="resetSentScramble()">↩️ Xếp lại</button>
+        ${ps.sentDone ? `<span style="align-self:center;font-weight:800;color:#059669;">🎉 Chính xác! (+3 ⭐)</span>` : ''}
+      </div>
+    `;
+  } else if(pracTab === 'listen'){
+    bodyHTML = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:6px;">Bấm nút loa để nghe phát âm và chọn hình + nghĩa đúng:</div>
+        <button class="btn btn-pri" onclick="speak(${jsArg(ps.listenTarget[0])})">🔊 Nghe phát âm từ</button>
+        <button class="btn btn-sec" onclick="speak(${jsArg(ps.listenTarget[0])}, 0.65)">🐢 Nghe chậm</button>
+      </div>
       <div class="vocab-grid">
-        ${unit.words.map(w => `
-          <div class="vocab-card" onclick="speak('${w[0]}')">
-            <div class="vocab-emoji">${w[2]}</div>
-            <div class="vocab-en">${w[0]}</div>
-            <div class="vocab-ipa">${w[3]}</div>
-            <div class="vocab-vi">${w[1]}</div>
+        ${ps.listenOpts.map(o => {
+          let bg = '#fff', bd = '#e2e8f0';
+          if(ps.listenPicked){
+            if(o.en === ps.listenTarget[0]){ bg = '#d1fae5'; bd = '#059669'; }
+            else if(o.en === ps.listenPicked){ bg = '#fee2e2'; bd = '#dc2626'; }
+          }
+          return `
+            <div class="v-item" style="background:${bg};border-color:${bd};" onclick="answerUnitListen(${jsArg(o.en)})">
+              <div style="font-size:2.3rem;">${o.emoji}</div>
+              <div style="font-weight:800;">${o.vi}</div>
+              ${ps.listenPicked ? `<div style="font-size:0.75rem;color:var(--primary);font-weight:800;">${o.en}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div style="text-align:center;margin-top:10px;">
+        <button class="btn btn-acc btn-sm" onclick="resetUnitPractice();speak(pracState.listenTarget[0]);renderView();">Câu nghe khác →</button>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="practice-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <div style="font-weight:900;color:var(--primary);font-size:0.96rem;">🎯 Bài Tập Tương Tác Củng Cố • Unit ${uObj.u}</div>
+        <span style="font-size:0.74rem;font-weight:800;color:var(--success);">Luyện xong làm bài thi chủ đề nhé!</span>
+      </div>
+      <div class="prac-tabs">
+        <button class="prac-tab ${pracTab==='quiz'?'active':''}" onclick="switchPracTab('quiz')">1️⃣ Trắc nghiệm hình ảnh</button>
+        <button class="prac-tab ${pracTab==='match'?'active':''}" onclick="switchPracTab('match')">2️⃣ Nối từ Anh – Việt</button>
+        <button class="prac-tab ${pracTab==='scramble'?'active':''}" onclick="switchPracTab('scramble')">3️⃣ Sắp xếp mẫu câu</button>
+        <button class="prac-tab ${pracTab==='listen'?'active':''}" onclick="switchPracTab('listen')">4️⃣ Nghe & Chọn đáp án</button>
+      </div>
+      ${bodyHTML}
+    </div>
+  `;
+}
+
+function renderUnitsAndFlashcard(root){
+  const units = CURRICULUM[curGrade];
+  const uObj = units[curUnitIdx] || units[0];
+  const wList = uObj.words;
+  const curW = wList[fcIndex % wList.length];
+  const isStarred = hardWords.includes(curW[0]);
+  const bestU = unitScores[`G${curGrade}-U${uObj.u}`];
+
+  root.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--primary);">CHỦ ĐỀ ĐANG HỌC • LỚP ${curGrade} ${bestU!==undefined ? `• Điểm thi chủ đề: ${bestU}/100` : ''}</div>
+          <h3 style="margin:2px 0;">Unit ${uObj.u}: ${uObj.en} <span style="font-weight:500;color:var(--muted);font-size:0.9rem;">(${uObj.vi})</span></h3>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-acc btn-sm" onclick="startUnitExam(${curUnitIdx})">📝 Thi chủ đề Unit ${uObj.u}</button>
+          <button class="btn btn-sec btn-sm" onclick="toggleHardWord(${jsArg(curW[0])});renderView();">${isStarred ? '📌 Đã lưu từ khó' : '☆ Lưu từ khó'}</button>
+        </div>
+      </div>
+
+      <div class="flashcard">
+        <div class="fc-emoji">${curW[2]}</div>
+        <div class="fc-word">${curW[0]}</div>
+        <div class="fc-ipa">${curW[3]}</div>
+        <div class="fc-vi">${curW[1]}</div>
+        <div class="fc-ex">💬 <b>Mẫu câu Unit ${uObj.u}:</b> ${uObj.sent}</div>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-pri" onclick="speak(${jsArg(curW[0])}, 0.95)">🔊 Đọc từ</button>
+          <button class="btn btn-sec" onclick="speak(${jsArg(curW[0])}, 0.65)">🐢 Đọc chậm</button>
+          <button class="btn btn-sec" onclick="speakSpelling(${jsArg(curW[0])})">🔤 Đánh vần</button>
+          <button class="btn btn-ok" onclick="speak(\`${uObj.sent.replace(/"/g,'')}\`, 0.9)">🗣️ Đọc mẫu câu</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:16px;">
+          <button class="btn btn-sec" onclick="fcIndex=(fcIndex-1+${wList.length})%${wList.length};renderView();">← Từ trước</button>
+          <span style="font-size:0.82rem;font-weight:800;color:var(--muted);align-self:center;">Thẻ ${(fcIndex%wList.length)+1}/${wList.length}</span>
+          <button class="btn btn-pri" onclick="fcIndex=(fcIndex+1)%${wList.length};renderView();">Từ tiếp theo →</button>
+        </div>
+      </div>
+
+      <div class="vocab-grid">
+        ${wList.map((w, i) => `
+          <div class="v-item ${(fcIndex%wList.length)===i?'active-word':''}" onclick="fcIndex=${i};speak(${jsArg(w[0])});renderView();">
+            <div style="font-size:1.8rem;">${w[2]}</div>
+            <div style="font-weight:800;color:var(--primary);">${w[0]}</div>
+            <div style="font-size:0.72rem;color:var(--muted);">${w[3]}</div>
+            <div style="font-size:0.8rem;font-weight:600;">${w[1]}</div>
           </div>
         `).join('')}
+      </div>
+
+      ${renderUnitPracticeHTML(uObj)}
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;">
+      <h3 style="margin:0;">📚 ${units.length} Chủ đề (Units) - Lớp ${curGrade}</h3>
+      <button class="btn btn-pri btn-sm" onclick="startFinalExam()">🎓 Thi Cuối Khóa Lớp ${curGrade}</button>
+    </div>
+    <div class="unit-grid">
+      ${units.map((u, idx) => {
+        const ok = isUnlocked(curGrade, idx);
+        const sc = unitScores[`G${curGrade}-U${u.u}`];
+        return `
+          <div class="unit-card ${ok?'':'locked'}" onclick="clickUnit(${idx})">
+            <span class="tag ${ok?'tag-free':'tag-lock'}">${ok ? (idx===curUnitIdx?'Đang học':'✓ Mở') : '🔒 Khóa'}</span>
+            <div class="u-code">UNIT ${u.u}</div>
+            <div class="u-en">${u.en}</div>
+            <div class="u-vi">${u.vi}</div>
+            <div class="u-score">${sc !== undefined ? (sc>=70 ? `🏆 Đạt: ${sc}/100 điểm` : `⚠️ Chưa đạt: ${sc}/100 điểm`) : '📝 Chưa làm bài thi chủ đề'}</div>
+            ${ok ? `<div style="margin-top:8px;"><button class="btn btn-acc btn-sm" onclick="event.stopPropagation();startUnitExam(${idx})">📝 Thi Unit ${u.u}</button></div>` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function clickUnit(idx){
+  if(!isUnlocked(curGrade, idx)) return;
+  curUnitIdx = idx;
+  fcIndex = 0;
+  resetUnitPractice();
+  renderView();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ==================== EXAM ENGINE (UNIT & FINAL) ====================
+function buildUnitQuestions(grade, unitIdx){
+  const units = CURRICULUM[grade];
+  const uObj = units[unitIdx];
+  const globalPool = getPool(true);
+  const questions = [];
+
+  uObj.words.forEach((w, idx) => {
+    const distractors = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [{ label: `${w[2]} ${w[1]}`, val: w[0] }, ...distractors.map(d => ({ label: `${d.emoji} ${d.vi}`, val: d.en }))].sort(() => Math.random() - 0.5);
+    questions.push({
+      id: `u_listen_${idx}`,
+      skill: '🎧 Nghe & Nhận diện từ vựng',
+      prompt: `Bấm loa để nghe phát âm tiếng Anh và chọn nghĩa đúng:`,
+      audio: w[0],
+      display: `${w[3]}`,
+      options: opts,
+      correct: w[0],
+      explain: `Từ "${w[0]}" (${w[3]}) có nghĩa là "${w[1]}".`
+    });
+  });
+
+  uObj.words.forEach((w, idx) => {
+    const distractors = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [{ label: w[0], val: w[0] }, ...distractors.map(d => ({ label: d.en, val: d.en }))].sort(() => Math.random() - 0.5);
+    questions.push({
+      id: `u_read_${idx}`,
+      skill: '📖 Đọc hiểu & Chọn từ đúng',
+      prompt: `Từ tiếng Anh nào có nghĩa là "${w[1]}" ${w[2]}?`,
+      audio: null,
+      display: `${w[2]} ${w[1]}`,
+      options: opts,
+      correct: w[0],
+      explain: `Đáp án đúng là "${w[0]}" (${w[3]}).`
+    });
+  });
+
+  const otherSents = units.filter((other, i) => other.sent && i !== unitIdx).sort(() => Math.random() - 0.5).slice(0, 3);
+  const sOpts = [{ label: uObj.sent, val: uObj.sent }, ...otherSents.map(x => ({ label: x.sent, val: x.sent }))].sort(() => Math.random() - 0.5);
+  questions.push({
+    id: 'u_sent_1',
+    skill: '💬 Mẫu câu giao tiếp trọng tâm',
+    prompt: `Chọn mẫu câu chuẩn thuộc chủ đề "Unit ${uObj.u}: ${uObj.en} (${uObj.vi})":`,
+    audio: uObj.sent,
+    display: `Chủ đề: ${uObj.vi}`,
+    options: sOpts,
+    correct: uObj.sent,
+    explain: `Mẫu câu trọng tâm của Unit ${uObj.u} là: "${uObj.sent}".`
+  });
+
+  const spWord = uObj.words[0];
+  const cleanEn = spWord[0].toLowerCase();
+  const masked = cleanEn.length > 2 ? cleanEn[0] + '_'.repeat(cleanEn.length - 2) + cleanEn[cleanEn.length - 1] : cleanEn;
+  const spDistractors = globalPool.filter(x => x.en !== spWord[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+  const spOpts = [{ label: spWord[0].toUpperCase(), val: spWord[0] }, ...spDistractors.map(d => ({ label: d.en.toUpperCase(), val: d.en }))].sort(() => Math.random() - 0.5);
+  questions.push({
+    id: 'u_spell_1',
+    skill: '✍️ Chính tả & Đánh vần',
+    prompt: `Hoàn thành từ còn thiếu chữ cái: "${masked.toUpperCase()}" (${spWord[2]} ${spWord[1]})`,
+    audio: spWord[0],
+    display: `${masked.toUpperCase()}`,
+    options: spOpts,
+    correct: spWord[0],
+    explain: `Từ đầy đủ là "${spWord[0].toUpperCase()}" (${spWord[1]}).`
+  });
+
+  return questions;
+}
+
+function buildFinalQuestions(grade){
+  const units = CURRICULUM[grade];
+  const globalPool = getPool(true);
+  const sampledUnits = [...units].sort(() => Math.random() - 0.5).slice(0, 15);
+  const questions = [];
+
+  sampledUnits.forEach((uObj, idx) => {
+    const w = uObj.words[idx % uObj.words.length];
+    const modeType = idx % 3;
+    if(modeType === 0){
+      const distractors = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [{ label: `${w[2]} ${w[1]}`, val: w[0] }, ...distractors.map(d => ({ label: `${d.emoji} ${d.vi}`, val: d.en }))].sort(() => Math.random() - 0.5);
+      questions.push({
+        id: `f_${idx}`,
+        skill: `🎧 Phần Nghe • Unit ${uObj.u}`,
+        prompt: `Nghe từ tiếng Anh và chọn đáp án tiếng Việt chính xác:`,
+        audio: w[0],
+        display: `${w[3]}`,
+        options: opts,
+        correct: w[0],
+        explain: `Unit ${uObj.u}: "${w[0]}" = "${w[1]}".`
+      });
+    } else if(modeType === 1){
+      const distractors = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [{ label: w[0], val: w[0] }, ...distractors.map(d => ({ label: d.en, val: d.en }))].sort(() => Math.random() - 0.5);
+      questions.push({
+        id: `f_${idx}`,
+        skill: `📖 Phần Đọc hiểu • Unit ${uObj.u}`,
+        prompt: `Chọn từ tiếng Anh tương ứng với "${w[1]}" ${w[2]}:`,
+        audio: null,
+        display: `${w[2]} ${w[1]}`,
+        options: opts,
+        correct: w[0],
+        explain: `Unit ${uObj.u}: "${w[1]}" tiếng Anh là "${w[0]}".`
+      });
+    } else {
+      const otherSents = units.filter(x => x.u !== uObj.u).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [{ label: uObj.sent, val: uObj.sent }, ...otherSents.map(x => ({ label: x.sent, val: x.sent }))].sort(() => Math.random() - 0.5);
+      questions.push({
+        id: `f_${idx}`,
+        skill: `💬 Phần Mẫu câu • Unit ${uObj.u}`,
+        prompt: `Mẫu câu nào thuộc chủ đề "${uObj.en} (${uObj.vi})"?`,
+        audio: uObj.sent,
+        display: `Unit ${uObj.u}: ${uObj.vi}`,
+        options: opts,
+        correct: uObj.sent,
+        explain: `Mẫu câu chuẩn Unit ${uObj.u}: "${uObj.sent}".`
+      });
+    }
+  });
+
+  for(let k=0; k<5; k++){
+    const uObj = units[(k * 3) % units.length];
+    const w = uObj.words[0];
+    const distractors = globalPool.filter(x => x.en !== w[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [{ label: `${w[0]} (${w[3]})`, val: w[0] }, ...distractors.map(d => ({ label: `${d.en} (${d.ipa})`, val: d.en }))].sort(() => Math.random() - 0.5);
+    questions.push({
+      id: `f_syn_${k}`,
+      skill: `✍️ Tổng hợp Ngữ âm & Từ vựng • Unit ${uObj.u}`,
+      prompt: `Nghe và chọn cách viết + phiên âm đúng của từ "${w[1]}" ${w[2]}:`,
+      audio: w[0],
+      display: `${w[2]} ${w[1]}`,
+      options: opts,
+      correct: w[0],
+      explain: `Đáp án đúng là "${w[0]} (${w[3]})".`
+    });
+  }
+
+  return questions;
+}
+
+function startUnitExam(unitIdx){
+  if(!isUnlocked(curGrade, unitIdx)) return;
+  stopExamTimer();
+  curMode = 'exam';
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('m-exam').classList.add('active');
+
+  activeExam = {
+    type: 'unit',
+    grade: curGrade,
+    unitIdx,
+    questions: buildUnitQuestions(curGrade, unitIdx),
+    answers: {},
+    submitted: false,
+    timeLeft: 10 * 60,
+    timerId: null
+  };
+  startExamClock();
+  renderView();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startFinalExam(){
+  stopExamTimer();
+  curMode = 'exam';
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('m-exam').classList.add('active');
+
+  activeExam = {
+    type: 'final',
+    grade: curGrade,
+    unitIdx: null,
+    questions: buildFinalQuestions(curGrade),
+    answers: {},
+    submitted: false,
+    timeLeft: 20 * 60,
+    timerId: null
+  };
+  startExamClock();
+  renderView();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startExamClock(){
+  activeExam.timerId = setInterval(() => {
+    if(!activeExam || activeExam.submitted){ stopExamTimer(); return; }
+    activeExam.timeLeft--;
+    const el = document.getElementById('examTimerTxt');
+    if(el){
+      const m = String(Math.floor(activeExam.timeLeft / 60)).padStart(2, '0');
+      const s = String(activeExam.timeLeft % 60).padStart(2, '0');
+      el.textContent = `⏱️ ${m}:${s}`;
+    }
+    if(activeExam.timeLeft <= 0){
+      submitActiveExam();
+    }
+  }, 1000);
+}
+
+function chooseExamAnswer(qId, val){
+  if(!activeExam || activeExam.submitted) return;
+  activeExam.answers[qId] = val;
+  renderView();
+}
+
+function submitActiveExam(){
+  if(!activeExam || activeExam.submitted) return;
+  stopExamTimer();
+  activeExam.submitted = true;
+
+  let correctCount = 0;
+  activeExam.questions.forEach(q => {
+    if(activeExam.answers[q.id] === q.correct) correctCount++;
+  });
+  const score = Math.round((correctCount / activeExam.questions.length) * 100);
+  activeExam.score = score;
+  activeExam.correctCount = correctCount;
+
+  if(activeExam.type === 'unit'){
+    const uNum = CURRICULUM[activeExam.grade][activeExam.unitIdx].u;
+    const key = `G${activeExam.grade}-U${uNum}`;
+    const prev = unitScores[key] || 0;
+    if(score >= prev) unitScores[key] = score;
+    if(score >= 70) stars += 10;
+  } else {
+    const key = `G${activeExam.grade}`;
+    const prev = finalScores[key] || 0;
+    if(score >= prev) finalScores[key] = score;
+    if(score >= 70) stars += 30;
+  }
+  saveProgress();
+  renderView();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderExamCenter(root){
+  if(activeExam){
+    renderRunningExam(root);
+    return;
+  }
+
+  const units = CURRICULUM[curGrade];
+
+  const fScore = finalScores[`G${curGrade}`];
+  let passedCount = 0;
+  units.forEach(u => { if((unitScores[`G${curGrade}-U${u.u}`] || 0) >= 70) passedCount++; });
+
+  root.innerHTML = `
+    <div class="exam-banner">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;opacity:0.9;">HỆ THỐNG ĐÁNH GIÁ CHUẨN GLOBAL SUCCESS • LỚP ${curGrade}</div>
+          <h2 style="margin:4px 0;">🎓 Bài Thi Tổng Hợp Cuối Khóa Lớp ${curGrade}</h2>
+          <div style="font-size:0.86rem;opacity:0.95;">20 câu hỏi tổng hợp toàn bộ ${units.length} chủ đề (Nghe – Đọc – Mẫu câu – Chính tả) • Thời gian: 20 phút • Đạt từ 70/100 điểm nhận Chứng nhận hoàn thành.</div>
+        </div>
+        <div>
+          <button class="btn" style="background:#fff;color:#92400e;font-size:0.92rem;padding:12px 18px;" onclick="startFinalExam()">
+            🚀 Bắt đầu Thi Cuối Khóa
+          </button>
+        </div>
+      </div>
+      ${fScore !== undefined ? `<div style="margin-top:10px;background:rgba(255,255,255,0.2);padding:8px 12px;border-radius:10px;font-weight:800;font-size:0.85rem;">🏅 Thành tích cao nhất của bạn: ${fScore}/100 điểm ${fScore>=70 ? '— ĐÃ ĐẠT CHỨNG NHẬN HOÀN THÀNH LỚP ' + curGrade : '— Cần đạt từ 70 điểm để nhận chứng nhận'}</div>` : ''}
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;">📝 Bài Kiểm Tra Sau Mỗi Chủ Đề (Unit 1 – Unit ${units.length})</h3>
+          <div style="font-size:0.82rem;color:var(--muted);">Mỗi bài thi gồm 10–12 câu hỏi bám sát từ vựng, phát âm và mẫu câu của từng Unit (10 phút • Đạt ≥ 70 điểm).</div>
+        </div>
+        <div style="font-weight:800;color:var(--success);font-size:0.88rem;">Tiến độ đạt: ${passedCount}/${units.length} chủ đề</div>
+      </div>
+
+      <div class="unit-grid">
+        ${units.map((u, idx) => {
+          const ok = isUnlocked(curGrade, idx);
+          const sc = unitScores[`G${curGrade}-U${u.u}`];
+          return `
+            <div class="unit-card ${ok?'':'locked'}">
+              <span class="tag ${sc!==undefined && sc>=70 ? 'tag-free' : 'tag-lock'}">${sc!==undefined ? `${sc}/100đ` : (ok ? 'Sẵn sàng' : '🔒 Khóa')}</span>
+              <div class="u-code">BÀI THI UNIT ${u.u}</div>
+              <div class="u-en">${u.en}</div>
+              <div class="u-vi">${u.vi}</div>
+              <div style="margin-top:10px;">
+                <button class="btn ${ok ? 'btn-pri' : 'btn-sec'} btn-sm" style="width:100%;" onclick="startUnitExam(${idx})">
+                  ${ok ? (sc!==undefined ? '🔄 Thi lại chủ đề này' : '▶️ Làm bài thi') : 'Không có bài thi'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `;
 }
 
-// Get unlocked word pool for current grade
-function getUnlockedWords(grade) {
-  const pool = [];
-  CURRICULUM[grade].forEach((u, idx) => {
-    if (isUnitUnlocked(grade, idx)) {
-      u.words.forEach(w => pool.push({ en: w[0], vi: w[1], emoji: w[2], ipa: w[3], unit: u.u }));
-    }
-  });
-  return pool;
+function renderRunningExam(root){
+  const ex = activeExam;
+  const isUnit = ex.type === 'unit';
+  const title = isUnit
+    ? `📝 Bài Thi Chủ Đề: Unit ${CURRICULUM[ex.grade][ex.unitIdx].u} - ${CURRICULUM[ex.grade][ex.unitIdx].en}`
+    : `🎓 Bài Thi Cuối Khóa - Tiếng Anh Lớp ${ex.grade} (Global Success)`;
+
+  const m = String(Math.floor(ex.timeLeft / 60)).padStart(2, '0');
+  const s = String(ex.timeLeft % 60).padStart(2, '0');
+  const answeredCount = Object.keys(ex.answers).length;
+
+  let resultHeader = '';
+  if(ex.submitted){
+    const passed = ex.score >= 70;
+    resultHeader = `
+      <div class="card" style="border:2px solid ${passed ? '#059669' : '#dc2626'};background:${passed ? '#ecfdf5' : '#fef2f2'};">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="margin:0;color:${passed ? '#065f46' : '#991b1b'};">
+              ${passed ? '🎉 CHÚC MỪNG! BÉ ĐÃ VƯỢT QUA BÀI THI' : '💪 CỐ GẮNG LÊN! BÉ HÃY ÔN LẠI VÀ THI LẠI NHÉ'}
+            </h2>
+            <p style="margin:6px 0 0;font-weight:700;">
+              Kết quả: <b>${ex.correctCount}/${ex.questions.length} câu đúng</b> • Điểm số: <b style="font-size:1.2rem;">${ex.score}/100 điểm</b>
+              ${passed ? `• Thưởng +${isUnit ? 10 : 30} ⭐` : '• Mức đạt yêu cầu: 70/100 điểm'}
+            </p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-pri" onclick="${isUnit ? `startUnitExam(${ex.unitIdx})` : 'startFinalExam()'}">🔄 Thi lại</button>
+            <button class="btn btn-sec" onclick="activeExam=null;renderView();">← Danh sách bài thi</button>
+          </div>
+        </div>
+        ${(!isUnit && passed) ? `
+          <div class="cert-box">
+            <div style="font-size:2.4rem;">🏆🎓🌟</div>
+            <div style="font-size:0.8rem;font-weight:800;color:#b45309;letter-spacing:1px;">CHỨNG NHẬN HOÀN THÀNH CHƯƠNG TRÌNH</div>
+            <h2 style="margin:6px 0;color:#1e1b4b;">TIẾNG ANH LỚP ${ex.grade} — GLOBAL SUCCESS</h2>
+            <p style="margin:4px 0;color:#475569;font-size:0.9rem;">Đạt thành tích xuất sắc <b>${ex.score}/100 điểm</b> trong kỳ thi đánh giá cuối khóa.</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  root.innerHTML = `
+    <div class="card" style="position:sticky;top:86px;z-index:50;border:2px solid #c7d2fe;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-weight:900;color:var(--primary);font-size:0.98rem;">${title}</div>
+          <div style="font-size:0.8rem;color:var(--muted);">Đã làm: <b>${answeredCount}/${ex.questions.length}</b> câu</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          ${!ex.submitted ? `<span id="examTimerTxt" style="font-family:monospace;font-weight:900;font-size:1rem;background:#fef3c7;color:#92400e;padding:6px 10px;border-radius:10px;">⏱️ ${m}:${s}</span>` : ''}
+          ${!ex.submitted ? `<button class="btn btn-ok" onclick="submitActiveExam()">✅ Nộp bài & Chấm điểm</button>` : ''}
+          <button class="btn btn-sec" onclick="stopExamTimer();activeExam=null;renderView();">Thoát</button>
+        </div>
+      </div>
+    </div>
+
+    ${resultHeader}
+
+    ${ex.questions.map((q, i) => {
+      const userAns = ex.answers[q.id];
+      return `
+        <div class="exam-q-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="q-badge">Câu ${i+1}/${ex.questions.length} • ${q.skill}</span>
+            ${q.audio ? `<button class="btn btn-pri btn-sm" onclick="speak(\`${q.audio.replace(/"/g,'')}\`)">🔊 Nghe âm thanh</button>` : ''}
+          </div>
+          <div style="font-weight:800;font-size:0.96rem;margin:4px 0 8px;">${q.prompt}</div>
+          ${q.display ? `<div style="background:#f8fafc;padding:8px 12px;border-radius:10px;font-weight:800;color:var(--primary);margin-bottom:8px;display:inline-block;">${q.display}</div>` : ''}
+          <div>
+            ${q.options.map(opt => {
+              let cls = 'opt-btn';
+              if(!ex.submitted){
+                if(userAns === opt.val) cls += ' selected';
+              } else {
+                if(opt.val === q.correct) cls += ' ok';
+                else if(userAns === opt.val && opt.val !== q.correct) cls += ' no';
+              }
+              return `<button class="${cls}" onclick="chooseExamAnswer(${jsArg(q.id)}, \`${opt.val.replace(/"/g,'')}\`)">${opt.label}</button>`;
+            }).join('')}
+          </div>
+          ${ex.submitted ? `<div style="margin-top:8px;font-size:0.83rem;font-weight:700;color:${userAns===q.correct ? '#065f46' : '#991b1b'};">💡 Giải thích: ${q.explain}</div>` : ''}
+        </div>
+      `;
+    }).join('')}
+
+    ${!ex.submitted ? `
+      <div style="text-align:center;margin:16px 0;">
+        <button class="btn btn-ok" style="padding:14px 28px;font-size:1rem;" onclick="submitActiveExam()">✅ Nộp Bài & Xem Kết Quả Ngay</button>
+      </div>
+    ` : ''}
+  `;
 }
 
-function renderPractice(root) {
-  const pool = getUnlockedWords(currentGrade);
-  const q = pool[Math.floor(Math.random() * pool.length)];
-  const opts = [q, ...pool.filter(x => x.en !== q.en).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+// ==================== OTHER MODES ====================
+function renderVocabAndRead(root){
+  const pool = getPool();
+  const target = pool[Math.floor(Math.random()*pool.length)];
+  const letters = target.en.replace(/\s+/g,'').toUpperCase().split('').sort(() => Math.random()-0.5);
+
   root.innerHTML = `
-    <div class="panel">
-      <h2 style="margin-top:0;">🎯 Luyện Tập 4 Kỹ Năng - Lớp ${currentGrade}</h2>
-      <p style="color:var(--muted);font-size:0.88rem;">Nghe phát âm và chọn nghĩa tiếng Việt chính xác:</p>
-      <div style="text-align:center;padding:16px;background:#f8fafc;border-radius:14px;margin-bottom:14px;">
-        <div style="font-size:3rem;">${q.emoji}</div>
-        <div style="font-size:1.35rem;font-weight:800;color:var(--primary);margin:6px 0;">${q.en}</div>
-        <button class="btn-secondary" style="background:var(--primary);color:white;" onclick="speak('${q.en}')">🔊 Nghe lại</button>
+    <div class="card">
+      <h3 style="margin-top:0;">🔤 Luyện Ghép Chữ & Đánh Vần (Spelling)</h3>
+      <p style="font-size:0.85rem;color:var(--muted);">Nhìn hình, nghe từ và bấm chọn các chữ cái đúng thứ tự:</p>
+      <div style="text-align:center;padding:12px;background:#f8fafc;border-radius:14px;">
+        <div style="font-size:2.8rem;">${target.emoji}</div>
+        <div style="font-weight:800;margin:4px 0;">${target.vi} <span style="color:var(--muted);font-size:0.85rem;">${target.ipa}</span></div>
+        <button class="btn btn-pri" onclick="speak(${jsArg(target.en)})">🔊 Nghe từ</button>
       </div>
-      <div id="quizOpts">
-        ${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this, '${o.en === q.en}')">${o.vi}</button>`).join('')}
+      <div id="spellOut" style="min-height:44px;margin:12px 0;padding:10px;border:2px dashed #94a3b8;border-radius:12px;text-align:center;font-size:1.3rem;font-weight:900;letter-spacing:4px;color:var(--primary);"></div>
+      <div id="letterBank" style="text-align:center;">
+        ${letters.map((ch, idx) => `<button class="letter-chip" id="ch-${idx}" onclick="pickLetter(${jsArg(ch)}, ${idx}, ${jsArg(target.en.replace(/\s+/g,'').toUpperCase())})">${ch}</button>`).join('')}
       </div>
-      <button class="btn-primary" style="margin-top:12px;" onclick="renderPractice(document.getElementById('mainContent'))">Câu tiếp theo →</button>
+      <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-sec" onclick="renderVocabAndRead(document.getElementById('viewRoot'))">Từ khác →</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">📖 Luyện Đọc Mẫu Câu (Lớp ${curGrade})</h3>
+      ${CURRICULUM[curGrade].filter(u => u.words.length).map(u => `
+        <div style="padding:10px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><b>Unit ${u.u}:</b> ${u.sent}</div>
+          <button class="btn btn-sec btn-sm" onclick="speak(\`${u.sent.replace(/"/g,'')}\`)">🔊</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  speak(target.en);
+}
+
+let typedWord = '';
+function pickLetter(ch, idx, expected){
+  typedWord += ch;
+  document.getElementById('spellOut').textContent = typedWord;
+  document.getElementById(`ch-${idx}`).classList.add('used');
+  if(typedWord === expected){
+    addStars(2);
+    speak('Awesome! ' + expected);
+    document.getElementById('spellOut').style.color = '#059669';
+    setTimeout(() => { typedWord = ''; renderVocabAndRead(document.getElementById('viewRoot')); }, 900);
+  } else if(!expected.startsWith(typedWord)){
+    document.getElementById('spellOut').style.color = '#dc2626';
+    setTimeout(() => {
+      typedWord = '';
+      renderVocabAndRead(document.getElementById('viewRoot'));
+    }, 650);
+  }
+}
+
+function renderQuickChoice(root){
+  const pool = getPool();
+  const q = pool[Math.floor(Math.random()*pool.length)];
+  const choices = [q, ...pool.filter(x=>x.en!==q.en).sort(()=>Math.random()-0.5).slice(0,3)].sort(()=>Math.random()-0.5);
+
+  root.innerHTML = `
+    <div class="card">
+      <h3 style="margin-top:0;">🎯 Đọc và chọn nghĩa • Lớp ${curGrade}</h3>
+      <div style="background:#eef2ff;padding:14px;border-radius:14px;text-align:center;">
+        <div style="font-size:0.75rem;font-weight:800;color:var(--primary);">LISTENING & READING</div>
+        <div style="font-size:3rem;margin:6px 0;">${q.emoji}</div>
+        <div style="font-size:1.35rem;font-weight:900;">${q.en}</div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">${q.ipa}</div>
+        <button class="btn btn-pri" onclick="speak(${jsArg(q.en)})">🔊 Nghe phát âm</button>
+      </div>
+      <p style="font-weight:800;margin:12px 0 4px;">Chọn nghĩa tiếng Việt đúng:</p>
+      ${choices.map(c => `
+        <button class="opt-btn" onclick="if(${jsArg(c.en)}===${jsArg(q.en)}){if(!this.classList.contains('ok'))addStars(2);this.classList.add('ok');speak('Great job!');}else{this.classList.add('no');speak('Try again!');}">
+          ${c.vi}
+        </button>
+      `).join('')}
+      <button class="btn btn-acc" style="margin-top:8px;" onclick="renderFourSkills(document.getElementById('viewRoot'))">Câu hỏi tiếp theo →</button>
     </div>
   `;
   speak(q.en);
 }
 
-function checkQuiz(btn, isRight) {
-  if (isRight === 'true') {
-    btn.classList.add('correct');
-    speak('Great job!');
-  } else {
-    btn.classList.add('wrong');
-    speak('Try again!');
-  }
-}
+function renderGames(root){
+  const pool = getPool();
+  const target = pool[Math.floor(Math.random()*pool.length)];
+  const opts = [target, ...pool.filter(x=>x.en!==target.en).sort(()=>Math.random()-0.5).slice(0,5)].sort(()=>Math.random()-0.5);
 
-function renderGame(root) {
-  const pool = getUnlockedWords(currentGrade);
-  const target = pool[Math.floor(Math.random() * pool.length)];
-  const choices = [target, ...pool.filter(x => x.en !== target.en).sort(() => Math.random() - 0.5).slice(0, 5)].sort(() => Math.random() - 0.5);
   root.innerHTML = `
-    <div class="panel" style="text-align:center;">
-      <h2 style="margin-top:0;">🎈 Trò Chơi Bắt Hình Nhanh - Lớp ${currentGrade}</h2>
-      <p style="color:var(--muted);">Nghe từ tiếng Anh và chạm thật nhanh vào biểu tượng đúng!</p>
-      <button class="btn-primary" style="max-width:220px;margin:8px auto 16px;" onclick="speak('${target.en}')">🔊 Đọc từ bí mật</button>
+    <div class="card" style="text-align:center;">
+      <h3 style="margin-top:0;">🎮 Trò Chơi Săn Hình Nhanh • Lớp ${curGrade}</h3>
+      <p style="color:var(--muted);font-size:0.88rem;">Nghe tiếng Anh và chạm đúng biểu tượng để ghi sao thưởng!</p>
+      <button class="btn btn-pri" style="margin-bottom:12px;" onclick="speak(${jsArg(target.en)})">🔊 Nghe lại từ bí mật</button>
       <div class="vocab-grid">
-        ${choices.map(c => `
-          <div class="vocab-card" onclick="if('${c.en}'==='${target.en}'){this.style.background='#d1fae5';speak('Awesome!');setTimeout(()=>renderGame(document.getElementById('mainContent')),700);}else{this.style.background='#fee2e2';speak('Oops!');}">
-            <div style="font-size:3rem;">${c.emoji}</div>
-            <div style="font-size:0.8rem;color:var(--muted);">${c.vi}</div>
+        ${opts.map(o => `
+          <div class="v-item" onclick="if(${jsArg(o.en)}===${jsArg(target.en)}){this.style.background='#d1fae5';addStars(2);speak('Bingo!');setTimeout(()=>renderGames(document.getElementById('viewRoot')),650);}else{this.style.background='#fee2e2';speak('Oops!');}">
+            <div style="font-size:2.8rem;">${o.emoji}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">${o.vi}</div>
           </div>
         `).join('')}
       </div>
@@ -457,45 +1332,163 @@ function renderGame(root) {
   speak(target.en);
 }
 
-function renderDict(root) {
-  const allWords = [];
-  [1,2,3,4,5].forEach(g => CURRICULUM[g].forEach(u => u.words.forEach(w => allWords.push({ g, u: u.u, en: w[0], vi: w[1], emoji: w[2], ipa: w[3] }))));
+// ==================== FULL DICTIONARY (ALL GRADES + SUPPLEMENTARY) ====================
+function renderDict(root){
+  window._dictAll = buildFullDictionary();
+  const total = window._dictAll.length;
+
   root.innerHTML = `
-    <div class="panel">
-      <h2 style="margin-top:0;">📖 Từ Điển Việt - Anh Tiểu Học (Lớp 1 - 5)</h2>
-      <input type="text" id="dictSearch" class="input-key" style="font-family:inherit;text-transform:none;" placeholder="Nhập từ tiếng Việt hoặc tiếng Anh (ví dụ: con mèo, cá heo, apple)..." oninput="filterDict()">
-      <div id="dictList" class="vocab-grid"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 style="margin:0;">📖 Từ Điển Việt – Anh Tiểu Học Đầy Đủ (${total} từ vựng chuẩn & mở rộng)</h3>
+          <div style="font-size:0.82rem;color:var(--muted);">Bao gồm toàn bộ 92 Units Lớp 1 – Lớp 5 và kho từ vựng tiểu học theo chủ đề. Chạm vào thẻ bất kỳ để nghe phát âm!</div>
+        </div>
+        <div id="dictCounter" style="font-weight:800;color:var(--primary);font-size:0.86rem;"></div>
+      </div>
+
+      <input type="text" id="dictInp" class="inp" placeholder="Tra cứu tiếng Việt, tiếng Anh hoặc chủ đề (VD: trường học, elephant, số đếm, sức khỏe)..." oninput="dictPageLimit=80;paintDict();">
+
+      <div class="filter-chips">
+        ${[
+          {k:'ALL', lbl:`Tất cả (${total})`},
+          {k:'G1', lbl:'Lớp 1'},
+          {k:'G2', lbl:'Lớp 2'},
+          {k:'G3', lbl:'Lớp 3'},
+          {k:'G4', lbl:'Lớp 4'},
+          {k:'G5', lbl:'Lớp 5'},
+          {k:'EXTRA', lbl:'Từ mở rộng theo chủ đề'},
+          {k:'HARD', lbl:`📌 Từ khó đã lưu (${hardWords.length})`}
+        ].map(f => `<button class="f-chip ${dictGradeFilter===f.k?'active':''}" onclick="dictGradeFilter=${jsArg(f.k)};dictPageLimit=80;renderDict(document.getElementById('viewRoot'));">${f.lbl}</button>`).join('')}
+      </div>
+
+      <div id="dictGrid" class="vocab-grid"></div>
+      <div id="dictMoreBox" style="text-align:center;margin-top:14px;"></div>
     </div>
   `;
-  window._allDictWords = allWords;
-  filterDict();
+  paintDict();
 }
 
-function filterDict() {
-  const q = (document.getElementById('dictSearch')?.value || '').trim().toLowerCase();
-  const list = (window._allDictWords || []).filter(w => !q || w.vi.toLowerCase().includes(q) || w.en.toLowerCase().includes(q)).slice(0, 40);
-  document.getElementById('dictList').innerHTML = list.map(w => `
-    <div class="vocab-card" onclick="speak('${w.en}')">
-      <div style="font-size:0.68rem;color:var(--primary);font-weight:800;">Lớp ${w.g} • U${w.u}</div>
-      <div class="vocab-emoji">${w.emoji}</div>
-      <div class="vocab-en">${w.en}</div>
-      <div class="vocab-ipa">${w.ipa}</div>
-      <div class="vocab-vi">${w.vi}</div>
+function paintDict(){
+  const q = (document.getElementById('dictInp')?.value || '').trim().toLowerCase();
+  const all = window._dictAll || [];
+  const filtered = all.filter(w => {
+    if(dictGradeFilter === 'HARD' && !hardWords.includes(w.en)) return false;
+    if(dictGradeFilter !== 'ALL' && dictGradeFilter !== 'HARD' && w.gradeKey !== dictGradeFilter) return false;
+    if(!q) return true;
+    return w.vi.toLowerCase().includes(q) || w.en.toLowerCase().includes(q) || w.tag.toLowerCase().includes(q);
+  });
+
+  const shown = filtered.slice(0, dictPageLimit);
+  document.getElementById('dictCounter').textContent = `Hiển thị ${shown.length} / ${filtered.length} từ`;
+
+  document.getElementById('dictGrid').innerHTML = shown.map(w => `
+    <div class="v-item" onclick="speak(${jsArg(w.en)})">
+      <div style="font-size:0.68rem;font-weight:800;color:var(--primary);">${w.tag}</div>
+      <div style="font-size:2rem;margin:4px 0;">${w.emoji}</div>
+      <div style="font-weight:900;color:var(--primary);font-size:0.98rem;">${w.en}</div>
+      <div style="font-size:0.72rem;color:var(--muted);">${w.ipa}</div>
+      <div style="font-size:0.84rem;font-weight:700;margin-top:2px;">${w.vi}</div>
+      <div style="margin-top:6px;display:flex;justify-content:center;gap:4px;">
+        <button class="btn btn-sec btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="event.stopPropagation();speak(${jsArg(w.en)},0.65)">🐢 Chậm</button>
+        <button class="btn btn-sec btn-sm" style="padding:3px 7px;font-size:0.7rem;" onclick="event.stopPropagation();toggleHardWord(${jsArg(w.en)});paintDict();">${hardWords.includes(w.en)?'📌':'☆'}</button>
+      </div>
     </div>
   `).join('');
+
+  const moreBox = document.getElementById('dictMoreBox');
+  if(filtered.length > dictPageLimit){
+    moreBox.innerHTML = `
+      <button class="btn btn-pri" onclick="dictPageLimit+=100;paintDict();">⬇️ Xem thêm từ vựng (còn ${filtered.length - dictPageLimit} từ)</button>
+      <button class="btn btn-sec" style="margin-left:8px;" onclick="dictPageLimit=${filtered.length};paintDict();">Hiển thị tất cả ${filtered.length} từ</button>
+    `;
+  } else {
+    moreBox.innerHTML = '';
+  }
 }
 
-// Register Service Worker for offline PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+
+const placeKey = 'ekp_v4_trial_place';
+const workKey = 'ekp_v4_trial_work';
+function readObject(key){
+  try { return JSON.parse(store.get(key)) || {}; } catch { return {}; }
+}
+function savePlace(){
+  store.set(placeKey, JSON.stringify({grade:curGrade, unit:curUnitIdx, card:fcIndex, mode:curMode, tab:pracTab}));
+}
+function restorePlace(){
+  const p=readObject(placeKey);
+  if(!Number.isInteger(p.grade) || !CURRICULUM[p.grade] || !isUnlocked(p.grade,p.unit)) return;
+  curGrade=p.grade; curUnitIdx=p.unit;
+  fcIndex=Number.isInteger(p.card) && p.card>=0 ? p.card % CURRICULUM[curGrade][curUnitIdx].words.length : 0;
+  pracTab=['quiz','scramble','listen','match'].includes(p.tab)?p.tab:'quiz';
+  curMode=['skills','units','vocab','games','dict','family'].includes(p.mode)?p.mode:'units';
+}
+function currentWork(){
+  const all=readObject(workKey);
+  const key='G'+curGrade+'-U'+(curUnitIdx+1);
+  const record=all[key] || {written:[],spoken:false};
+  return {all,key,record};
+}
+function remember(record){
+  const {all,key}=currentWork(); all[key]=record; store.set(workKey,JSON.stringify(all));
+}
+function renderFourSkills(root){
+  renderQuickChoice(root);
+  const unit=CURRICULUM[curGrade][curUnitIdx];
+  const {record}=currentWork();
+  const section=document.createElement('section');section.className='card';
+  section.innerHTML=`<h3>Lớp ${curGrade} · Unit ${unit.u} · ${unit.vi}</h3>
+  <h4>Viết từ tiếng Anh</h4><p id="writingPrompt"></p>
+  <form id="writeForm"><label>Từ tiếng Anh <input id="writing" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false"></label> <button class="btn btn-pri">Kiểm tra</button></form>
+  <p role="status" id="writeFeedback"></p><h4>Luyện nói theo mẫu</h4><p id="sample"></p>
+  <button class="btn btn-sec" id="model">Nghe mẫu</button><p>Đọc to câu mẫu, rồi tự đối chiếu từng từ. Có thể nhờ phụ huynh nghe cùng.</p>
+  <button class="btn btn-pri" id="spoke"></button><p>Ghi nhận do học sinh tự xác nhận. Ứng dụng không ghi âm hay chấm phát âm.</p>`;
+  root.prepend(section);
+  const prompt=section.querySelector('#writingPrompt'), form=section.querySelector('form'),feedback=section.querySelector('#writeFeedback');
+  const showWord=()=>{
+    const next=unit.words.findIndex((w,i)=>!record.written.includes(i));
+    prompt.textContent= next<0?'Đã viết đúng tất cả từ trong bài.':`Viết từ có nghĩa “${unit.words[next][1]}” ${unit.words[next][2]} (${record.written.length}/${unit.words.length} từ đã đúng).`;
+    form.hidden=next<0;
+    return next;
+  };
+  showWord();
+  form.onsubmit=e=>{
+    e.preventDefault();const i=showWord();if(i<0)return;
+    const [en,vi]=unit.words[i],input=section.querySelector('#writing');
+    if(input.value.trim().toLowerCase()!==en.toLowerCase()){
+      feedback.textContent=`Thử lại. “${vi}” viết là “${en}”. Đối chiếu từng chữ cái rồi viết lại.`;return;
+    }
+    record.written.push(i);remember(record);feedback.textContent=`Đúng! ${en} nghĩa là ${vi}.`;input.value='';showWord();
+  };
+  const sample=unit.sent.split('/')[0].trim();section.querySelector('#sample').textContent=sample;
+  section.querySelector('#model').onclick=()=>speak(sample);
+  const spoke=section.querySelector('#spoke');
+  function paint(){spoke.disabled=record.spoken;spoke.textContent=record.spoken?'Đã tự luyện nói':'Em đã đọc to câu mẫu';}
+  spoke.onclick=()=>{record.spoken=true;remember(record);paint();};paint();
+}
+function renderFamily(root){
+  const all=readObject(workKey);const units=CURRICULUM[curGrade];
+  root.innerHTML=`<section class="card"><h3>Tiến độ trên thiết bị · Lớp ${curGrade}</h3>
+  <p>Tiến độ lưu trên trình duyệt này. Điểm thi là điểm cao nhất đã nộp. Luyện nói do học sinh tự xác nhận.</p>
+  ${units.map((u,i)=>{const key='G'+curGrade+'-U'+u.u, r=all[key]||{}, score=unitScores[key];
+  return `<article><h4>Unit ${u.u} · ${u.vi}</h4><p>Viết đúng ${r.written?.length||0}/${u.words.length} từ · ${r.spoken?'Đã tự luyện nói':'Chưa xác nhận luyện nói'} · ${score===undefined?'Chưa thi':'Điểm thi '+Number(score)+'/100'}</p><button class="btn btn-sec" onclick="curMode='units';clickUnit(${i});setMode('units')">Học Unit ${u.u}</button></article>`}).join('')}</section>`;
 }
 
-// Boot
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 
-renderGradeBar();
-renderMain();
+restorePlace();
+const startParams = new URLSearchParams(location.search);
+const startGrade = Number(startParams.get('grade'));
+const startUnit = Number(startParams.get('unit')) - 1;
+if(isUnlocked(startGrade,startUnit)){
+ curGrade=startGrade; curUnitIdx=startUnit; fcIndex=0; curMode='units';
+}
+updateStats();
+renderGrades();
+setMode(curMode);
 </script>
 </body>
 </html>

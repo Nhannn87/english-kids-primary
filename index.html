@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.svg">
+<title>English Kids Primary (Lớp 1 - Lớp 5) | Global Success</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --secondary: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 70px;
+  }
+  header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .badge-pro { background: #fbbf24; color: #78350f; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; font-weight: 800; }
+  .badge-trial { background: rgba(255,255,255,0.2); color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; cursor: pointer; }
+  .header-actions { display: flex; gap: 6px; align-items: center; }
+  .btn-hdr {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    color: white; padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-hdr.gold { background: #f59e0b; border-color: #fbbf24; color: #fff; }
+  .grade-bar { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
+  .grade-tab {
+    flex: 1; min-width: 64px; background: rgba(255,255,255,0.15); border: none; color: white;
+    padding: 7px 10px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  }
+  .grade-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+  .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+  .nav-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+  .nav-pill {
+    background: white; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 6px;
+    text-align: center; font-weight: 700; font-size: 0.82rem; cursor: pointer; color: var(--text);
+  }
+  .nav-pill.active { border-color: var(--primary); background: #eef2ff; color: var(--primary); }
+  .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .unit-card {
+    background: white; border-radius: 16px; padding: 14px; border: 2px solid #e2e8f0;
+    cursor: pointer; transition: transform 0.15s; position: relative; overflow: hidden;
+  }
+  .unit-card:active { transform: scale(0.98); }
+  .unit-card.locked { background: #f8fafc; border-color: #cbd5e1; opacity: 0.92; }
+  .unit-num { font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; }
+  .unit-title { font-size: 1rem; font-weight: 800; margin: 4px 0; }
+  .unit-vi { font-size: 0.82rem; color: var(--muted); }
+  .lock-tag {
+    position: absolute; top: 10px; right: 10px; background: #fef3c7; color: #b45309;
+    font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; border: 1px solid #fcd34d;
+  }
+  .free-tag {
+    position: absolute; top: 10px; right: 10px; background: #d1fae5; color: #065f46;
+    font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px;
+  }
+  /* Modal & License */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: white; border-radius: 20px; max-width: 440px; width: 100%; padding: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25); animation: pop 0.2s ease;
+  }
+  @keyframes pop { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .device-box {
+    background: #f1f5f9; border: 1px dashed #94a3b8; border-radius: 12px; padding: 10px;
+    display: flex; justify-content: space-between; align-items: center; margin: 12px 0;
+  }
+  .device-code { font-family: monospace; font-size: 1.05rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+  .input-key {
+    width: 100%; padding: 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+    font-family: monospace; font-size: 1rem; text-transform: uppercase; margin: 8px 0;
+  }
+  .btn-primary {
+    width: 100%; background: var(--primary); color: white; border: none; padding: 12px;
+    border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-secondary {
+    background: #e2e8f0; color: var(--text); border: none; padding: 8px 12px;
+    border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  /* Study & Game Views */
+  .panel { background: white; border-radius: 18px; padding: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+  .vocab-card {
+    border: 2px solid #e2e8f0; border-radius: 14px; padding: 12px; text-align: center; cursor: pointer;
+    background: #fff;
+  }
+  .vocab-card:active { background: #eef2ff; border-color: var(--primary); }
+  .vocab-emoji { font-size: 2.4rem; margin-bottom: 6px; }
+  .vocab-en { font-weight: 800; font-size: 1rem; color: var(--primary-dark); }
+  .vocab-ipa { font-size: 0.75rem; color: var(--muted); }
+  .vocab-vi { font-size: 0.85rem; font-weight: 600; margin-top: 4px; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0;
+    border: 2px solid #e2e8f0; border-radius: 12px; background: white; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  }
+  .quiz-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+  .install-banner {
+    background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 10px 14px;
+    margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      🎓 English Kids Primary
+      <span id="licenseBadge" class="badge-trial" onclick="openLicenseModal()">🔒 Bản Dùng Thử</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-hdr" onclick="switchView('dict')">📖 Từ điển</button>
+      <button class="btn-hdr gold" onclick="openLicenseModal()">Thông tin dùng thử</button>
+    </div>
+  </div>
+  <div class="grade-bar" id="gradeBar"></div>
+</header>
+
+<div class="container">
+  <div id="installBanner" class="install-banner" style="display:none;">
+    <span>📲 <b>Cài đặt App lên điện thoại</b> để bé học mượt mà không cần mạng!</span>
+    <button class="btn-secondary" style="background:#f59e0b;color:#fff;" onclick="triggerInstall()">Cài ngay</button>
+  </div>
+
+  <div class="nav-pills">
+    <div class="nav-pill active" id="pill-units" onclick="switchView('units')">📚 Bài học</div>
+    <div class="nav-pill" id="pill-practice" onclick="switchView('practice')">🎯 4 Kỹ năng</div>
+    <div class="nav-pill" id="pill-game" onclick="switchView('game')">🎮 Trò chơi</div>
+    <div class="nav-pill" id="pill-dict" onclick="switchView('dict')">📖 Từ điển</div>
+  </div>
+
+  <div id="mainContent"></div>
+</div>
+
+<dialog id="licenseModal"><p>Bản kiểm thử mở 3 bài đầu mỗi lớp. Kích hoạt bản đầy đủ chưa có trong bản này.</p><button onclick="document.querySelector('dialog').close()">Đóng</button></dialog><script>
+const CURRICULUM = {
+  1: [
+    { u: 1, en: "In the school playground", vi: "Ở sân trường", words: [["ball","bóng","⚽","/bɔːl/"],["bike","xe đạp","🚲","/baɪk/"],["book","quyển sách","📘","/bʊk/"],["bill","bạn Bill","👦","/bɪl/"]], sent: "Hi, I'm Bill. / Bye, Bill." },
+    { u: 2, en: "In the dining room", vi: "Trong phòng ăn", words: [["cake","bánh ngọt","🍰","/keɪk/"],["car","xe ô tô","🚗","/kɑːr/"],["cat","con mèo","🐱","/kæt/"],["cup","cái cốc","🥤","/kʌp/"]], sent: "I have a car. / I have a cake." },
+    { u: 3, en: "At the street market", vi: "Ở chợ", words: [["apple","quả táo","🍎","/ˈæp.l/"],["bag","cái túi","🎒","/bæɡ/"],["can","lon nước","🥫","/kæn/"],["hat","cái mũ","👒","/hæt/"]], sent: "This is my bag. / This is my hat." },
+    { u: 4, en: "In the bedroom", vi: "Trong phòng ngủ", words: [] },
+    { u: 5, en: "At the fish and chip shop", vi: "Ở cửa hàng cá & khoai", words: [] },
+    { u: 6, en: "In the classroom", vi: "Trong lớp học", words: [] },
+    { u: 7, en: "In the garden", vi: "Trong vườn", words: [] },
+    { u: 8, en: "In the park", vi: "Trong công viên", words: [] },
+    { u: 9, en: "In the shop", vi: "Trong cửa hàng", words: [] },
+    { u: 10, en: "At the zoo", vi: "Ở sở thú", words: [] },
+    { u: 11, en: "At the bus stop", vi: "Ở trạm xe buýt", words: [] },
+    { u: 12, en: "At the lake", vi: "Ở bờ hồ", words: [] },
+    { u: 13, en: "In the school canteen", vi: "Ở căng-tin trường", words: [] },
+    { u: 14, en: "In the toy shop", vi: "Trong tiệm đồ chơi", words: [] },
+    { u: 15, en: "At the football match", vi: "Ở trận bóng đá", words: [] },
+    { u: 16, en: "At home", vi: "Ở nhà", words: [] },
+  ],
+  2: [
+    { u: 1, en: "At my birthday party", vi: "Ở tiệc sinh nhật", words: [["pasta","mì Ý","🍝","/ˈpæs.tə/"],["pizza","bánh pizza","🍕","/ˈpiːt.sə/"],["popcorn","bỏng ngô","🍿","/ˈpɒp.kɔːn/"],["party","bữa tiệc","🥳","/ˈpɑː.ti/"]], sent: "The pasta is yummy. / The pizza is yummy." },
+    { u: 2, en: "In the backyard", vi: "Ở sân sau", words: [["kite","con diều","🪁","/kaɪt/"],["bike","xe đạp","🚲","/baɪk/"],["kitten","mèo con","🐱","/ˈkɪt.ən/"],["flying","đang thả diều","🌬️","/ˈflaɪ.ɪŋ/"]], sent: "Is he flying a kite? - Yes, he is." },
+    { u: 3, en: "At the seaside", vi: "Ở bờ biển", words: [["sail","cánh buồm","⛵","/seɪl/"],["sand","cát biển","🏖️","/sænd/"],["sea","biển cả","🌊","/siː/"],["sun","mặt trời","☀️","/sʌn/"]], sent: "Let's look at the sea! / Let's look at the sand!" },
+    { u: 4, en: "In the countryside", vi: "Ở miền quê", words: [] },
+    { u: 5, en: "In the classroom", vi: "Trong lớp học", words: [] },
+    { u: 6, en: "On the farm", vi: "Ở nông trại", words: [] },
+    { u: 7, en: "In the kitchen", vi: "Trong nhà bếp", words: [] },
+    { u: 8, en: "In the village", vi: "Trong ngôi làng", words: [] },
+    { u: 9, en: "In the grocery store", vi: "Ở cửa hàng tạp hóa", words: [] },
+    { u: 10, en: "At the zoo", vi: "Ở sở thú", words: [] },
+    { u: 11, en: "In the playground", vi: "Ở sân chơi", words: [] },
+    { u: 12, en: "At the café", vi: "Ở quán cà phê", words: [] },
+    { u: 13, en: "In the maths class", vi: "Trong giờ học Toán", words: [] },
+    { u: 14, en: "At home", vi: "Ở nhà", words: [] },
+    { u: 15, en: "In the clothes shop", vi: "Ở cửa hàng quần áo", words: [] },
+    { u: 16, en: "At the campsite", vi: "Ở khu cắm trại", words: [] },
+  ],
+  3: [
+    { u: 1, en: "Hello", vi: "Xin chào", words: [["hello","xin chào","👋","/həˈləʊ/"],["fine","khỏe","😊","/faɪn/"],["thank you","cảm ơn","🙏","/ˈθæŋk juː/"],["goodbye","tạm biệt","🙋","/ˌɡʊdˈbaɪ/"]], sent: "How are you? - Fine, thank you." },
+    { u: 2, en: "Our names", vi: "Tên của chúng mình", words: [["name","tên","📛","/neɪm/"],["what","cái gì","❓","/wɒt/"],["old","tuổi","🎂","/əʊld/"],["eight","8 tuổi","8️⃣","/eɪt/"]], sent: "What's your name? - My name's Nam. How old are you?" },
+    { u: 3, en: "Our friends", vi: "Bạn bè của chúng mình", words: [["friend","người bạn","🤝","/frend/"],["that","kia là","👉","/ðæt/"],["teacher","giáo viên","👩‍🏫","/ˈtiː.tʃər/"],["pupil","học sinh","🎒","/ˈpjuː.pəl/"]], sent: "Is that Bill? - Yes, it is. / No, it isn't." },
+    { u: 4, en: "Our bodies", vi: "Cơ thể của chúng mình", words: [] },
+    { u: 5, en: "My hobbies", vi: "Sở thích của mình", words: [] },
+    { u: 6, en: "Our school", vi: "Ngôi trường của chúng mình", words: [] },
+    { u: 7, en: "Classroom instructions", vi: "Hiệu lệnh trong lớp", words: [] },
+    { u: 8, en: "My school things", vi: "Đồ dùng học tập", words: [] },
+    { u: 9, en: "Colours", vi: "Màu sắc", words: [] },
+    { u: 10, en: "Break time activities", vi: "Hoạt động giờ ra chơi", words: [] },
+    { u: 11, en: "My family", vi: "Gia đình của mình", words: [] },
+    { u: 12, en: "Jobs", vi: "Nghề nghiệp", words: [] },
+    { u: 13, en: "My house", vi: "Ngôi nhà của mình", words: [] },
+    { u: 14, en: "My bedroom", vi: "Phòng ngủ của mình", words: [] },
+    { u: 15, en: "At the dining table", vi: "Ở bàn ăn", words: [] },
+    { u: 16, en: "My pets", vi: "Thú cưng của mình", words: [] },
+    { u: 17, en: "Our toys", vi: "Đồ chơi của chúng mình", words: [] },
+    { u: 18, en: "Playing and doing", vi: "Vui chơi và làm việc", words: [] },
+    { u: 19, en: "Outdoor activities", vi: "Hoạt động ngoài trời", words: [] },
+    { u: 20, en: "At the zoo", vi: "Ở sở thú", words: [] },
+  ],
+  4: [
+    { u: 1, en: "My friends", vi: "Bạn bè của tôi", words: [["vietnam","Việt Nam","🇻🇳","/ˌvjetˈnæm/"],["britain","nước Anh","🇬🇧","/ˈbrɪt.ən/"],["japan","Nhật Bản","🇯🇵","/dʒəˈpæn/"],["america","nước Mỹ","🇺🇸","/əˈmer.ɪ.kə/"]], sent: "Where are you from? - I'm from Viet Nam. Where's she from?" },
+    { u: 2, en: "Time and daily routines", vi: "Thời gian và sinh hoạt", words: [["get up","thức dậy","⏰","/ɡet ʌp/"],["have breakfast","ăn sáng","🥐","/hæv ˈbrek.fəst/"],["go to school","đi học","🎒","/ɡəʊ tuː skuːl/"],["go to bed","đi ngủ","🛌","/ɡəʊ tuː bed/"]], sent: "What time is it? - It's six thirty. What time do you get up?" },
+    { u: 3, en: "My week", vi: "Tuần của tôi", words: [["monday","Thứ Hai","📅","/ˈmʌn.deɪ/"],["wednesday","Thứ Tư","📅","/ˈwenz.deɪ/"],["friday","Thứ Sáu","📅","/ˈfraɪ.deɪ/"],["sunday","Chủ Nhật","🌞","/ˈsʌn.deɪ/"]], sent: "What day is it today? - It's Monday. What do you do on Sundays?" },
+    { u: 4, en: "My birthday party", vi: "Tiệc sinh nhật của tôi", words: [] },
+    { u: 5, en: "Things we can do", vi: "Những việc chúng ta có thể làm", words: [] },
+    { u: 6, en: "Our school facilities", vi: "Cơ sở vật chất trường học", words: [] },
+    { u: 7, en: "Our timetables", vi: "Thời khóa biểu của chúng tôi", words: [] },
+    { u: 8, en: "My favourite subjects", vi: "Môn học yêu thích", words: [] },
+    { u: 9, en: "Our sports day", vi: "Ngày hội thể thao", words: [] },
+    { u: 10, en: "Our summer holidays", vi: "Kỳ nghỉ hè của chúng tôi", words: [] },
+    { u: 11, en: "My home", vi: "Nhà của tôi", words: [] },
+    { u: 12, en: "Jobs", vi: "Nghề nghiệp", words: [] },
+    { u: 13, en: "Appearance", vi: "Ngoại hình", words: [] },
+    { u: 14, en: "Daily activities", vi: "Hoạt động hằng ngày", words: [] },
+    { u: 15, en: "My family's weekends", vi: "Cuối tuần của gia đình", words: [] },
+    { u: 16, en: "Weather", vi: "Thời tiết", words: [] },
+    { u: 17, en: "In the city", vi: "Trong thành phố", words: [] },
+    { u: 18, en: "At the shopping centre", vi: "Ở trung tâm mua sắm", words: [] },
+    { u: 19, en: "The animal world", vi: "Thế giới động vật", words: [] },
+    { u: 20, en: "At summer camp", vi: "Ở trại hè", words: [] },
+  ],
+  5: [
+    { u: 1, en: "All about me!", vi: "Tất cả về tôi!", words: [["city","thành phố","🏙️","/ˈsɪt.i/"],["countryside","nông thôn","🌾","/ˈkʌn.tri.saɪd/"],["dolphin","cá heo","🐬","/ˈdɒl.fɪn/"],["pink","màu hồng","🩷","/pɪŋk/"]], sent: "Can you tell me about yourself? - I'm in Class 5A. I live in the city." },
+    { u: 2, en: "Our homes", vi: "Ngôi nhà của chúng ta", words: [["flat","căn hộ","🏢","/flæt/"],["house","ngôi nhà","🏠","/haʊs/"],["tower","tòa tháp","🗼","/ˈtaʊ.ər/"],["address","địa chỉ","📍","/əˈdres/"]], sent: "Do you live in this building? - Yes, I do. What's your address?" },
+    { u: 3, en: "My foreign friends", vi: "Những người bạn nước ngoài", words: [["australian","người Úc","🇦🇺","/ɒsˈtreɪ.li.ən/"],["malaysian","người Malaysia","🇲🇾","/məˈleɪ.ʒən/"],["active","năng động","⚡","/ˈæk.tɪv/"],["friendly","thân thiện","🤗","/ˈfrend.li/"]], sent: "What nationality is he? - He's Australian. What's he like? - He's friendly." },
+    { u: 4, en: "Our free-time activities", vi: "Hoạt động lúc rảnh rỗi", words: [] },
+    { u: 5, en: "My future job", vi: "Nghề nghiệp tương lai", words: [] },
+    { u: 6, en: "Our school rooms", vi: "Các phòng ở trường", words: [] },
+    { u: 7, en: "Our favourite school activities", vi: "Hoạt động trường học yêu thích", words: [] },
+    { u: 8, en: "In our classroom", vi: "Trong lớp học của chúng ta", words: [] },
+    { u: 9, en: "Our outdoor activities", vi: "Hoạt động ngoài trời", words: [] },
+    { u: 10, en: "Our school trip", vi: "Chuyến dã ngoại của trường", words: [] },
+    { u: 11, en: "Family time", vi: "Thời gian bên gia đình", words: [] },
+    { u: 12, en: "Our Tet holiday", vi: "Kỳ nghỉ Tết của chúng ta", words: [] },
+    { u: 13, en: "Our special days", vi: "Những ngày đặc biệt", words: [] },
+    { u: 14, en: "Staying healthy", vi: "Giữ gìn sức khỏe", words: [] },
+    { u: 15, en: "Our health", vi: "Sức khỏe của chúng ta", words: [] },
+    { u: 16, en: "Seasons and the weather", vi: "Các mùa và thời tiết", words: [] },
+    { u: 17, en: "Stories for children", vi: "Truyện thiếu nhi", words: [] },
+    { u: 18, en: "Means of transport", vi: "Phương tiện giao thông", words: [] },
+    { u: 19, en: "Places of interest", vi: "Danh lam thắng cảnh", words: [] },
+    { u: 20, en: "Our summer holidays", vi: "Kỳ nghỉ hè của chúng ta", words: [] },
+  ]
+};
+function isUnitUnlocked(grade, i){return i < 3;}
+function openLicenseModal(){document.querySelector('dialog').showModal();}
+let currentGrade = 1;
+let currentView = 'units';
+let selectedUnit = null;
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+
+function triggerInstall() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+    document.getElementById('installBanner').style.display = 'none';
+  } else {
+    alert('Trên iPhone (Safari): Bấm nút Chia sẻ (Share ⬆️) ở thanh dưới cùng → chọn "Thêm vào MH chính" (Add to Home Screen).');
+  }
+}
+
+function speak(text, rate = 0.92) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = rate;
+  window.speechSynthesis.speak(u);
+}
+
+// ==================== 4. RENDERING ====================
+function renderGradeBar() {
+  const bar = document.getElementById('gradeBar');
+  bar.innerHTML = [1, 2, 3, 4, 5].map(g => {
+    const count = CURRICULUM[g].length;
+    return `<button class="grade-tab ${g === currentGrade ? 'active' : ''}" onclick="selectGrade(${g})">Lớp ${g} (${count})</button>`;
+  }).join('');
+}
+
+function selectGrade(g) {
+  currentGrade = g;
+  selectedUnit = null;
+  renderGradeBar();
+  renderMain();
+}
+
+function switchView(v) {
+  currentView = v;
+  selectedUnit = null;
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  const pill = document.getElementById(`pill-${v}`);
+  if (pill) pill.classList.add('active');
+  renderMain();
+}
+
+function renderMain() {
+  const root = document.getElementById('mainContent');
+  if (currentView === 'units') {
+    if (selectedUnit) {
+      renderUnitDetail(root, selectedUnit);
+    } else {
+      const units = CURRICULUM[currentGrade];
+      root.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2 style="margin:0;font-size:1.15rem;">📘 Tiếng Anh Lớp ${currentGrade} (${units.length} Units)</h2>
+          <span style="font-size:0.8rem;color:var(--muted);font-weight:700;">Global Success</span>
+        </div>
+        <div class="unit-grid">
+          ${units.map((item, idx) => {
+            const unlocked = isUnitUnlocked(currentGrade, idx);
+            return `
+              <div class="unit-card ${unlocked ? '' : 'locked'}" onclick="openUnit(${idx})">
+                <span class="${unlocked ? 'free-tag' : 'lock-tag'}">${unlocked ? '✓ Đã mở' : '🔒 Khóa'}</span>
+                <div class="unit-num">Unit ${item.u}</div>
+                <div class="unit-title">${item.en}</div>
+                <div class="unit-vi">${item.vi}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+  } else if (currentView === 'practice') {
+    renderPractice(root);
+  } else if (currentView === 'game') {
+    renderGame(root);
+  } else if (currentView === 'dict') {
+    renderDict(root);
+  }
+}
+
+function openUnit(idx) {
+  if (!isUnitUnlocked(currentGrade, idx)) {
+    openLicenseModal();
+
+    return;
+  }
+  selectedUnit = CURRICULUM[currentGrade][idx];
+  renderMain();
+}
+
+function renderUnitDetail(root, unit) {
+  root.innerHTML = `
+    <div class="panel">
+      <button class="btn-secondary" onclick="selectedUnit=null;renderMain();">← Quay lại danh sách Unit</button>
+      <h2 style="margin:12px 0 4px;color:var(--primary);">Unit ${unit.u}: ${unit.en}</h2>
+      <div style="color:var(--muted);margin-bottom:14px;">${unit.vi}</div>
+      <div style="background:#eef2ff;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div style="font-size:0.72rem;font-weight:800;color:var(--primary);">MẪU CÂU TRỌNG TÂM</div>
+          <div style="font-weight:800;font-size:0.98rem;margin-top:2px;">${unit.sent}</div>
+        </div>
+        <button class="btn-secondary" style="background:var(--primary);color:white;" onclick="speak(\`${unit.sent.replace(/"/g,'')}\`)">🔊 Nghe</button>
+      </div>
+      <h3 style="margin:16px 0 8px;font-size:1rem;">Từ vựng bài học (Chạm để nghe phát âm)</h3>
+      <div class="vocab-grid">
+        ${unit.words.map(w => `
+          <div class="vocab-card" onclick="speak('${w[0]}')">
+            <div class="vocab-emoji">${w[2]}</div>
+            <div class="vocab-en">${w[0]}</div>
+            <div class="vocab-ipa">${w[3]}</div>
+            <div class="vocab-vi">${w[1]}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// Get unlocked word pool for current grade
+function getUnlockedWords(grade) {
+  const pool = [];
+  CURRICULUM[grade].forEach((u, idx) => {
+    if (isUnitUnlocked(grade, idx)) {
+      u.words.forEach(w => pool.push({ en: w[0], vi: w[1], emoji: w[2], ipa: w[3], unit: u.u }));
+    }
+  });
+  return pool;
+}
+
+function renderPractice(root) {
+  const pool = getUnlockedWords(currentGrade);
+  const q = pool[Math.floor(Math.random() * pool.length)];
+  const opts = [q, ...pool.filter(x => x.en !== q.en).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5);
+  root.innerHTML = `
+    <div class="panel">
+      <h2 style="margin-top:0;">🎯 Luyện Tập 4 Kỹ Năng - Lớp ${currentGrade}</h2>
+      <p style="color:var(--muted);font-size:0.88rem;">Nghe phát âm và chọn nghĩa tiếng Việt chính xác:</p>
+      <div style="text-align:center;padding:16px;background:#f8fafc;border-radius:14px;margin-bottom:14px;">
+        <div style="font-size:3rem;">${q.emoji}</div>
+        <div style="font-size:1.35rem;font-weight:800;color:var(--primary);margin:6px 0;">${q.en}</div>
+        <button class="btn-secondary" style="background:var(--primary);color:white;" onclick="speak('${q.en}')">🔊 Nghe lại</button>
+      </div>
+      <div id="quizOpts">
+        ${opts.map(o => `<button class="quiz-opt" onclick="checkQuiz(this, '${o.en === q.en}')">${o.vi}</button>`).join('')}
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="renderPractice(document.getElementById('mainContent'))">Câu tiếp theo →</button>
+    </div>
+  `;
+  speak(q.en);
+}
+
+function checkQuiz(btn, isRight) {
+  if (isRight === 'true') {
+    btn.classList.add('correct');
+    speak('Great job!');
+  } else {
+    btn.classList.add('wrong');
+    speak('Try again!');
+  }
+}
+
+function renderGame(root) {
+  const pool = getUnlockedWords(currentGrade);
+  const target = pool[Math.floor(Math.random() * pool.length)];
+  const choices = [target, ...pool.filter(x => x.en !== target.en).sort(() => Math.random() - 0.5).slice(0, 5)].sort(() => Math.random() - 0.5);
+  root.innerHTML = `
+    <div class="panel" style="text-align:center;">
+      <h2 style="margin-top:0;">🎈 Trò Chơi Bắt Hình Nhanh - Lớp ${currentGrade}</h2>
+      <p style="color:var(--muted);">Nghe từ tiếng Anh và chạm thật nhanh vào biểu tượng đúng!</p>
+      <button class="btn-primary" style="max-width:220px;margin:8px auto 16px;" onclick="speak('${target.en}')">🔊 Đọc từ bí mật</button>
+      <div class="vocab-grid">
+        ${choices.map(c => `
+          <div class="vocab-card" onclick="if('${c.en}'==='${target.en}'){this.style.background='#d1fae5';speak('Awesome!');setTimeout(()=>renderGame(document.getElementById('mainContent')),700);}else{this.style.background='#fee2e2';speak('Oops!');}">
+            <div style="font-size:3rem;">${c.emoji}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">${c.vi}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  speak(target.en);
+}
+
+function renderDict(root) {
+  const allWords = [];
+  [1,2,3,4,5].forEach(g => CURRICULUM[g].forEach(u => u.words.forEach(w => allWords.push({ g, u: u.u, en: w[0], vi: w[1], emoji: w[2], ipa: w[3] }))));
+  root.innerHTML = `
+    <div class="panel">
+      <h2 style="margin-top:0;">📖 Từ Điển Việt - Anh Tiểu Học (Lớp 1 - 5)</h2>
+      <input type="text" id="dictSearch" class="input-key" style="font-family:inherit;text-transform:none;" placeholder="Nhập từ tiếng Việt hoặc tiếng Anh (ví dụ: con mèo, cá heo, apple)..." oninput="filterDict()">
+      <div id="dictList" class="vocab-grid"></div>
+    </div>
+  `;
+  window._allDictWords = allWords;
+  filterDict();
+}
+
+function filterDict() {
+  const q = (document.getElementById('dictSearch')?.value || '').trim().toLowerCase();
+  const list = (window._allDictWords || []).filter(w => !q || w.vi.toLowerCase().includes(q) || w.en.toLowerCase().includes(q)).slice(0, 40);
+  document.getElementById('dictList').innerHTML = list.map(w => `
+    <div class="vocab-card" onclick="speak('${w.en}')">
+      <div style="font-size:0.68rem;color:var(--primary);font-weight:800;">Lớp ${w.g} • U${w.u}</div>
+      <div class="vocab-emoji">${w.emoji}</div>
+      <div class="vocab-en">${w.en}</div>
+      <div class="vocab-ipa">${w.ipa}</div>
+      <div class="vocab-vi">${w.vi}</div>
+    </div>
+  `).join('');
+}
+
+// Register Service Worker for offline PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Boot
+
+renderGradeBar();
+renderMain();
+</script>
+</body>
+</html>

@@ -197,6 +197,27 @@
  #writeForm label {display:block; margin-bottom:8px}
  #writing {box-sizing:border-box;max-width:100%;font-size:16px}
 }
+#gradeTabs .grade-tab{font-size:.83rem}
+#m-review5{border-color:#4338ca} #m-review5[hidden]{display:none}
+.r5{display:grid;gap:14px;min-width:0}
+.r5-hero,.r5-card{border:1px solid var(--border);border-radius:16px;padding:clamp(14px,4vw,22px);background:#fff;min-width:0}
+.r5-hero{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-color:#c7d2fe}
+.r5-hero h2{margin:5px 0}.r5-hero p{margin:6px 0}
+.r5-kicker{color:#3730a3;font-weight:800;font-size:.78rem;letter-spacing:.12em}
+.r5-tabs,.r5-actions{display:flex;flex-wrap:wrap;gap:8px}
+.r5-tabs button,.r5-actions button{min-height:44px}
+.r5-card h3{margin:0 0 10px}.r5-card fieldset{border:0;margin:0 0 3px;padding:0 0 6px;min-width:0}
+.r5-card legend{margin:9px 0 4px;font-weight:700;padding:0}
+.r5-card audio{display:block;width:100%;max-width:420px;margin:10px 0 16px}
+.r5-option{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer;min-height:38px}
+.r5-option:has(input:checked){background:#eef2ff}.r5-option input{width:18px;height:18px;accent-color:#4338ca;flex-shrink:0}
+.r5-passage{background:#eef2ff;padding:12px;border-radius:10px;line-height:1.6}
+.r5-write{border-top:1px solid var(--border);padding-top:6px;margin-top:12px}
+.r5-card summary{cursor:pointer;color:#3730a3;font-weight:700;margin:8px 0}
+.r5-card input.inp,.r5-card textarea{width:100%;font-size:16px}
+.r5-score,.r5-best{font-weight:800}
+.r5-ok{color:#065f46;margin:4px 0}.r5-fail{color:#9f1239;margin:4px 0}
+
 </style>
 </head>
 <body>
@@ -239,6 +260,7 @@
     <button class="mode-btn" id="m-skills" onclick="setMode('skills')">🎯 Luyện 4 Kỹ năng</button>
     <button class="mode-btn exam-tab" id="m-exam" onclick="setMode('exam')">📝 Thi Chủ Đề & Cuối Khóa</button>
     <button class="mode-btn" id="m-games" onclick="setMode('games')">🎮 Trò chơi</button>
+    <button class="mode-btn" id="m-review5" hidden type="button" onclick="review5Open(0)">Ôn tập lớp 5</button>
     <button class="mode-btn" id="m-family" onclick="setMode('family')">Phụ huynh</button>
     <button class="mode-btn" id="m-dict"  onclick="setMode('dict')">📖 Từ điển V-A</button>
   </div>
@@ -412,7 +434,7 @@ function selectGrade(g){
   resetUnitPractice();
   updateStats();
   renderGrades();
-  renderView();
+  if(g!==5 && curMode==='review5')setMode('units');else renderView();
 }
 
 function setMode(m){
@@ -467,8 +489,10 @@ function buildFullDictionary(){
 }
 
 function renderView(){
+  document.getElementById('m-review5').hidden=curGrade!==5;
   savePlace();
   const root = document.getElementById('viewRoot');
+  if(curMode === 'review5' && curGrade===5){renderReview5(root);return;}
   if(curMode === 'family'){renderFamily(root);return;}
   if(curMode === 'units') renderUnitsAndFlashcard(root);
   else if(curMode === 'vocab') renderVocabAndRead(root);
@@ -1422,7 +1446,7 @@ function restorePlace(){
   curGrade=p.grade; curUnitIdx=p.unit;
   fcIndex=Number.isInteger(p.card) && p.card>=0 ? p.card % CURRICULUM[curGrade][curUnitIdx].words.length : 0;
   pracTab=['quiz','scramble','listen','match'].includes(p.tab)?p.tab:'quiz';
-  curMode=['skills','units','vocab','games','dict','family'].includes(p.mode)?p.mode:'units';
+  curMode=['skills','units','vocab','games','dict','family','review5'].includes(p.mode) && (p.mode!=='review5'||curGrade===5)?p.mode:'units';
 }
 function currentWork(){
   const all=readObject(workKey);
@@ -1479,6 +1503,163 @@ if('serviceWorker' in navigator){
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 
+const listen5=[
+["My name is Emma. I am Australian, but I live in a flat in Viet Nam. On Saturdays, I often play badminton with my brother.",[
+["Where is Emma from?",["Viet Nam","Australia","Britain"],1,"Emma says she is Australian."],
+["Where does Emma live?",["In a flat","In a tower at school","On a farm"],0,"She lives in a flat in Viet Nam."],
+["What does she often do on Saturdays?",["She goes swimming.","She reads books.","She plays badminton."],2,"She often plays badminton with her brother."]]],
+["Our school has two floors. The art room is on the first floor. The music room is on the second floor, beside the library. My friend Leo loves drawing pictures because it is fun.",[
+["Where is the art room?",["On the second floor","On the first floor","Beside the library"],1,"The speaker says: on the first floor."],
+["What is beside the library?",["The music room","The gym","The art room"],0,"The music room is beside the library."],
+["Why does Leo like drawing?",["It is easy.","It is good for teamwork.","It is fun."],2,"He says it is fun."]]],
+["The map is under the clock. The pictures are beside the board. The crayons are on the teacher's desk.",[
+["Where is the map?",["On the desk","Under the clock","Beside the board"],1,"The map is under the clock."],
+["Where are the pictures?",["Beside the board","Under the clock","On the desk"],0,"The pictures are beside the board."],
+["Where are the crayons?",["Under the clock","Beside the board","On the teacher’s desk"],2,"The crayons are on the teacher’s desk."]]],
+["Last Sunday, Maya went to her grandfather's farm. First, she fed the chickens. Then she watered the flowers. In the afternoon, she picked some apples.",[
+["What did Maya do first?",["She picked apples.","She fed the chickens.","She watered the flowers."],1,"First, she fed the chickens."],
+["What did Maya do next?",["She watered the flowers.","She picked apples.","She planted trees."],0,"Then she watered the flowers."],
+["What did Maya do in the afternoon?",["She planted trees.","She fed the chickens.","She picked apples."],2,"In the afternoon, she picked apples."]]]
+];
+const read5=[
+["Từ vựng và trọng âm","",[
+["Which word does not belong?",["nurse","reporter","library","writer"],2,"Library is a place; the others are jobs."],
+["Which word does not belong?",["British","China","American","Australian"],1,"China is a country; the others are nationalities."],
+["Which word does not belong?",["helpful","friendly","clever","funfair"],3,"Funfair is a place or event, not a personality adjective."],
+["Which word has a different stress?",["garden","teacher","sometimes","fifteen"],3,"fif-TEEN has stress on syllable 2; the others on syllable 1."],
+["Which word has a different stress?",["about","friendly","active","helpful"],0,"a-BOUT is stressed on syllable 2."],
+["Which word has a different stress?",["today","hotel","before","writer"],3,"WRI-ter is stressed on syllable 1."]],
+],
+["Mẫu câu và ngữ pháp","",[
+["What nationality ___ he?",["are","is","do"],1,"Is goes with he."],
+["I live ___ the countryside.",["on","at","in"],2,"Use in the countryside."],
+["The music room is ___ the second floor.",["on","in","at"],0,"Use on with a floor."],
+["Tom enjoys ___ pictures at school.",["draws","drawing","draw"],1,"Enjoy + verb-ing."],
+["My cousin ___ like playing chess.",["don’t","isn’t","doesn’t"],2,"Doesn’t + verb for he or she."],
+["What ___ they do at the farm yesterday?",["did","were","do"],0,"Use did with a past action question."],
+["We ___ at the cinema last Saturday.",["was","were","are"],1,"Use were with we in the past."],
+["Did you ___ your grandparents last weekend?",["visit","visited","visiting"],0,"After did, use the base form."],
+["___ pencil case is this? It’s Lily’s.",["Who","Where","Whose"],2,"Whose asks who owns something."],
+["Where ___ the pictures? They’re above the board.",["am","are","is"],1,"Use are because pictures is plural."],
+["I’d like ___ a gardener.",["to be","being","be"],0,"Would like + to + verb."],
+["Ben ___ does his homework before dinner.",["is usually","usually","usually is"],1,"Usually goes before the main verb does."]]],
+["Đọc hiểu","I am An. My school has three floors. My classroom is on the first floor, across from the art room. The library is on the second floor. My friend Ploy is Thai. She likes doing projects because she enjoys working with her friends. Last Saturday, we visited the aquarium and saw two turtles.",[
+["An’s classroom is on the first floor.",["True","False"],0,"My classroom is on the first floor."],
+["The library is across from An’s classroom.",["True","False"],1,"The art room is across from the classroom."],
+["What is Ploy’s nationality?",["Vietnamese","British","Thai"],2,"The passage says: Ploy is Thai."],
+["Why does Ploy like doing projects?",["She likes working with friends.","She likes drawing turtles.","She wants to work in a library."],0,"She enjoys working with her friends."],
+["Where did they go last Saturday?",["The art room","The aquarium","The library"],1,"They visited the aquarium."]]]
+];
+const write5=[
+["Viết từ và chia động từ",[
+["She is from Malaysia. She is ___.",["Malaysian"],"Tên quốc tịch, viết bằng một từ."],
+["He is from Viet Nam. He is ___.",["Vietnamese"],"Viet Nam → Vietnamese."],
+["She is from India. She is ___.",["Indian"],"India → Indian."],
+["He takes care of people’s teeth. He is a ___.",["dentist"],"A dentist takes care of teeth."],
+["We can borrow books from the school ___.",["library"],"Borrow books from a library."],
+["My friends (be) ___ at the park yesterday.",["were"],"My friends là số nhiều; be ở quá khứ là were."],
+["Mia (water) ___ the flowers last Sunday.",["watered"],"Water là động từ có quy tắc, thêm -ed."],
+["Did you (play) ___ volleyball yesterday?",["play"],"Sau did dùng động từ nguyên mẫu."]]],
+["Sắp xếp từ thành câu",[
+["yourself / tell / Can / me / you / about / ?",["Can you tell me about yourself?"],"Can + chủ ngữ + động từ."],
+["in / live / a house / I / near the park / .",["I live in a house near the park."],"Chủ ngữ I + live + nơi ở."],
+["the library / Where / is / ?",["Where is the library?"],"Where + is + danh từ."],
+["to be / you / would / in the future / What / like / ?",["What would you like to be in the future?"],"What would you like to be…?"],
+["last weekend / What / you / did / do / ?",["What did you do last weekend?"],"What + did + chủ ngữ + động từ."],
+["was / at / I / the funfair / yesterday / .",["I was at the funfair yesterday."],"I was + nơi chốn + thời gian."]]]
+];
+const compose5=[
+["Giới thiệu bản thân","Viết 35–45 từ. Gợi ý: lớp, nơi sống (không ghi địa chỉ thật), sở thích và nghề mong muốn.","I am in Class 5A. I live in a small flat near a park. I like reading funny stories and playing badminton with my sister. I would like to be a teacher because I enjoy helping my friends."],
+["Cuối tuần vừa rồi","Viết 35–45 từ. Gợi ý: đi đâu, đi cùng ai, đã làm gì, cảm thấy thế nào.","Last Sunday, I went to the park with my cousins. We played badminton and had a picnic under a large tree. In the afternoon, we took photos of the flowers. I was tired but very happy."]
+];
+const speak5=[
+["What class are you in?","I’m in Class 5A."],
+["Can you tell me about yourself?","I’m Linh. I like reading and playing badminton."],
+["Where is the music room?","It’s on the second floor, beside the library."],
+["What is your friend like?","She is friendly and helpful."],
+["What nationality is your friend?","He is Malaysian."],
+["What would you like to be in the future?","I’d like to be a writer because I like telling stories."],
+["What do you like doing in your free time?","I like drawing pictures."],
+["What did you do last weekend?","I visited my grandparents and watered the flowers."]
+];
+
+const review5Key='ekp_grade5_revision_v1';
+const review5Titles=['Nghe','Đọc & Ngữ pháp','Viết','Nói'];
+let review5Tab=0;
+const review5Esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const review5Norm=s=>String(s??'').trim().toLowerCase().replace(/’/g,"'").replace(/[,.?!;:]+/g,'').replace(/\s+/g,' ');
+const review5Load=()=>readObject(review5Key);
+function review5Save(group,id,value){
+  const d=review5Load();
+  if(!d[group]||typeof d[group]!=='object')d[group]={};
+  d[group][id]=value;
+  store.set(review5Key,JSON.stringify(d));
+}
+function review5Open(tab){
+  if(curGrade!==5)selectGrade(5);
+  review5Tab=tab;setMode('review5');
+}
+function review5Groups(){
+  if(review5Tab===0)return listen5.map((g,i)=>['Bài nghe '+(i+1),'',g[1],g[0]]);
+  if(review5Tab===1)return read5;
+  if(review5Tab===2)return write5.map(([name,qs])=>[name,'',qs]);
+  return [];
+}
+function review5Check(form,j,ev){
+  ev.preventDefault();
+  const qs=review5Groups()[j][2], selected=new FormData(form);
+  let right=0,filled=0;
+  qs.forEach((q,i)=>{
+    const a=selected.get('q'+i), out=form.querySelector('[data-result="'+i+'"]');
+    const filledNow=String(a??'').trim()!=='';
+    if(filledNow) filled++;
+    const good=filledNow&&(q.length===4?Number(a)===q[2]:q[1].some(k=>review5Norm(k)===review5Norm(a)));
+    if(good) right++;
+    const ans=q.length===4?q[1][q[2]]:q[1][0], note=q.at(-1);
+    out.textContent=good?'✓ Chính xác. '+note:filledNow?'Chưa đúng. Đáp án: '+ans+'. '+note:'Chưa trả lời. Đáp án: '+ans+'. '+note;
+    out.className=good?'r5-ok':'r5-fail';
+  });
+  form.querySelector('.r5-score').textContent='Đúng '+right+'/'+qs.length+' câu · Đã trả lời '+filled+'/'+qs.length;
+  if(filled>0){
+    const key=review5Tab+'-'+j, record=review5Load().best?.[key];
+    if(right>=Number(record??0))review5Save('best',key,right);
+  }
+}
+function review5Reset(form){
+  form.reset();
+  form.querySelectorAll('[data-result],.r5-score').forEach(el=>el.textContent='');
+}
+function review5WordCount(el){
+  const n=el.value.trim().split(/\s+/).filter(Boolean).length;
+  el.nextElementSibling.textContent=n+' từ'+(n>=35&&n<=45?' · Đủ 35–45 từ':'');
+}
+function renderReview5(root){
+  const d=review5Load(), gs=review5Groups();
+  const el=review5Esc;
+  root.innerHTML='<section class="r5"><div class="r5-hero"><div class="r5-kicker">LỚP 5 · ÔN TẬP</div><h2>Luyện tập Starter – Unit 10</h2><p>Ôn nghe, đọc, viết và nói. Kết quả luyện tập lưu trên thiết bị này, không tính vào điểm thi.</p></div>'+
+  '<nav class="r5-tabs" aria-label="Kỹ năng">'+review5Titles.map((t,i)=>'<button type="button" class="btn '+(i===review5Tab?'btn-pri':'btn-sec')+'" aria-pressed="'+(i===review5Tab)+'" onclick="review5Open('+i+')">'+t+'</button>').join('')+'</nav>'+
+  gs.map((g,j)=>{
+    const [name,passage,qs,transcript]=g;
+    return '<article class="r5-card"><h3>'+el(name)+'</h3>'+
+      (passage?'<p class="r5-passage" lang="en">'+el(passage)+'</p>':'')+
+      (transcript?'<p>Nghe đoạn nói rồi chọn câu trả lời. Đoạn nói được phát hai lần.</p><audio controls preload="none" aria-label="Bài nghe '+(j+1)+'" src="./review-audio/listen-'+(j+1)+'.mp3"></audio>':'')+
+      (d.best?.[review5Tab+'-'+j]!==undefined?'<p class="r5-best">Kết quả tốt nhất: '+Number(d.best[review5Tab+'-'+j])+'/'+qs.length+'</p>':'')+
+      '<form onsubmit="review5Check(this,'+j+',event)">'+
+      qs.map((q,i)=>'<fieldset><legend lang="en">'+(i+1)+'. '+el(q[0])+'</legend>'+
+        (q.length===4?q[1].map((v,k)=>'<label class="r5-option"><input type="radio" name="q'+i+'" value="'+k+'"><span lang="en">'+el(v)+'</span></label>').join(''):'<input class="inp" aria-label="Câu '+(i+1)+'" name="q'+i+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en">')+
+        '<p data-result="'+i+'"></p></fieldset>').join('')+
+      '<div class="r5-actions"><button class="btn btn-pri">Kiểm tra đáp án</button><button type="button" class="btn btn-sec" onclick="review5Reset(this.form)">Làm lại</button></div><p class="r5-score" aria-live="polite"></p></form>'+
+      (transcript?'<details><summary>Lời thoại để tự soát sau khi làm</summary><p lang="en">'+el(transcript)+'</p></details>':'')+'</article>';
+  }).join('')+
+  (review5Tab===2?'<article class="r5-card"><h3>Viết đoạn văn</h3><p>Không ghi họ tên đầy đủ, địa chỉ thật hoặc thông tin liên hệ. Đoạn văn tự lưu trên trình duyệt.</p>'+
+    compose5.map((q,i)=>'<section class="r5-write"><h4>'+el(q[0])+'</h4><p>'+el(q[1])+'</p><textarea class="inp" rows="4" lang="en" aria-label="'+el(q[0])+'" oninput="review5WordCount(this);review5Save(\'draft\','+i+',this.value.slice(0,3000))" maxlength="3000">'+el(d.draft?.[i])+'</textarea><p aria-live="polite"></p><details><summary>Xem đoạn mẫu để tự đối chiếu</summary><p lang="en">'+el(q[2])+'</p></details></section>').join('')+'</article>':'')+
+  (review5Tab===3?'<article class="r5-card"><h3>Luyện phỏng vấn</h3><p>Đọc câu hỏi rồi trả lời thành câu. Tự đánh dấu sau khi nói; ứng dụng không thu âm hay chấm phát âm.</p>'+
+    speak5.map((q,i)=>'<section class="r5-write"><h4 lang="en">'+(i+1)+'. '+el(q[0])+'</h4><details><summary>Xem câu trả lời mẫu</summary><p lang="en">'+el(q[1])+'</p></details><label class="r5-option"><input type="checkbox" '+(d.spoken?.[i]===true?'checked':'')+' onchange="review5Save(\'spoken\','+i+',this.checked)"> Đã tự luyện nói</label></section>').join('')+'</article>':'')+
+  (window.grade5Original && review5Tab===0?'<article class="r5-card"><h3>Đề gốc và file nghe sếp gửi</h3><p><a class="btn btn-sec" href="./de-goc/de-lop-5.pdf" target="_blank" rel="noopener">Mở đề PDF 6 trang</a></p><p>Nghe rồi làm trực tiếp theo hình và câu hỏi trên đề. Nguồn không có đáp án; bài Listen and write không có file nghe riêng trong gói.</p>'+
+    ['Bài 1A · Nghe và đánh dấu','Bài 1B · Nghe và đánh dấu','Bài 2 · Nghe và đánh số','Bài 3 · Đánh dấu đúng/sai','Bài 4 · Nghe và khoanh'].map((t,i)=>'<p>'+el(t)+'</p><audio controls preload="none" aria-label="'+el(t)+'" src="./de-goc/bai-'+(i+1)+'.mp3"></audio>').join('')+'</article>':'')+'</section>';
+  root.querySelectorAll('.r5 textarea').forEach(review5WordCount);
+}
+
 restorePlace();
 const startParams = new URLSearchParams(location.search);
 const startGrade = Number(startParams.get('grade'));
@@ -1486,6 +1667,7 @@ const startUnit = Number(startParams.get('unit')) - 1;
 if(isUnlocked(startGrade,startUnit)){
  curGrade=startGrade; curUnitIdx=startUnit; fcIndex=0; curMode='units';
 }
+if(startParams.get('review')==='5'){curGrade=5;curUnitIdx=0;fcIndex=0;curMode='review5';}
 updateStats();
 renderGrades();
 setMode(curMode);
